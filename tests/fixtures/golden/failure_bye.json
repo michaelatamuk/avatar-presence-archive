@@ -1,0 +1,99 @@
+{
+  "name": "failure_bye",
+  "messages": [
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_000",
+      "run_id": "fixture-golden",
+      "seq": 0,
+      "ts": "2026-12-17T10:00:00.000Z",
+      "state": "idle",
+      "run_title": "Publish with a failing tool"
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_001",
+      "run_id": "fixture-golden",
+      "seq": 1,
+      "ts": "2026-12-17T10:00:01.000Z",
+      "state": "thinking"
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_002",
+      "run_id": "fixture-golden",
+      "seq": 2,
+      "ts": "2026-12-17T10:00:02.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "tool_publish",
+          "kind": "tool",
+          "label": "publish_release_note",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_003",
+      "run_id": "fixture-golden",
+      "seq": 3,
+      "ts": "2026-12-17T10:00:03.000Z",
+      "state": "failed",
+      "detail": "The demo tool failed. Nothing was published.",
+      "chips": [
+        {
+          "id": "tool_publish",
+          "kind": "tool",
+          "label": "publish_release_note",
+          "status": "failed",
+          "detail": "Simulated failure."
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "bye",
+      "id": "msg_004",
+      "run_id": "fixture-golden",
+      "seq": 4,
+      "ts": "2026-12-17T10:00:04.000Z",
+      "reason": "error"
+    }
+  ],
+  "expected": {
+    "state": "failed",
+    "seq": 4,
+    "last_message_id": "msg_004",
+    "mood": [],
+    "speech": null,
+    "chips": [
+      {
+        "id": "tool_publish",
+        "kind": "tool",
+        "label": "publish_release_note",
+        "status": "failed",
+        "detail": "Simulated failure."
+      }
+    ],
+    "detail": "The demo tool failed. Nothing was published.",
+    "run_title": "Publish with a failing tool",
+    "reaction": null,
+    "reactions": [],
+    "source": null,
+    "closed": true,
+    "bye_reason": "error",
+    "messages": 5,
+    "updated_at": "2026-12-17T10:00:04.000Z"
+  }
+}

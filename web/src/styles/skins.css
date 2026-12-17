@@ -1,0 +1,467 @@
+/* Skins: static SVG art + CSS 2D poses. All motion is disabled by calm mode, reduced motion, or stale data. */
+
+.presence-face {
+  --accent: #c9f56b;
+  --accent-ink: #9bd13d;
+  color: var(--accent);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.presence-face svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  color: var(--accent);
+}
+
+.presence-face[data-skin="orbit"]::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 88%;
+  aspect-ratio: 1 / 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 0%, currentColor 36%, transparent 70%);
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.presence-face[data-skin="mira"]::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 74%;
+  aspect-ratio: 1 / 1;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 30%, #fff9ec 0%, #f1eadf 38%, #cfc6e8 64%, rgba(207, 198, 232, 0) 71%);
+  opacity: 0.96;
+  pointer-events: none;
+}
+
+.presence-face .accent-fill {
+  fill: var(--accent);
+}
+
+.presence-face .accent-stroke {
+  stroke: var(--accent);
+}
+
+.presence-face[data-state="idle"] { --accent: #c9f56b; --accent-ink: #9bd13d; }
+.presence-face[data-state="thinking"] { --accent: #b7a6ff; --accent-ink: #8d78f0; }
+.presence-face[data-state="working"] { --accent: #5ee6b0; --accent-ink: #2ec98b; }
+.presence-face[data-state="waiting_for_approval"] { --accent: #ffc24b; --accent-ink: #d99a22; }
+.presence-face[data-state="waiting_for_input"] { --accent: #7cc7ff; --accent-ink: #4ba9ee; }
+.presence-face[data-state="speaking"] { --accent: #c9f56b; --accent-ink: #9bd13d; }
+.presence-face[data-state="done"] { --accent: #5ee6b0; --accent-ink: #2ec98b; }
+.presence-face[data-state="failed"] { --accent: #ff7a7a; --accent-ink: #e25555; }
+.presence-face[data-state="cancelled"] { --accent: #8e97a8; --accent-ink: #6f7889; }
+
+.presence-face .figure-inner,
+.presence-face .orbit-rotor,
+.presence-face .mira-head,
+.presence-face .mira-page,
+.presence-face .wing,
+.presence-face .arm,
+.presence-face .prop,
+.presence-face .sparkle,
+.presence-face .eyes,
+.presence-face .beak,
+.presence-face .mouth,
+.presence-face .cheek {
+  transition: opacity 0.18s ease, transform 0.25s ease;
+}
+
+/* Eyes: one expression group at a time. */
+.presence-face .eyes-happy,
+.presence-face .eyes-focus,
+.presence-face .eyes-worried {
+  display: none;
+}
+.presence-face[data-state="thinking"] .eyes-normal,
+.presence-face[data-state="working"] .eyes-normal,
+.presence-face[data-state="done"] .eyes-normal,
+.presence-face[data-state="failed"] .eyes-normal {
+  display: none;
+}
+.presence-face[data-state="thinking"] .eyes-focus,
+.presence-face[data-state="working"] .eyes-focus {
+  display: block;
+}
+.presence-face[data-state="done"] .eyes-happy {
+  display: block;
+}
+.presence-face[data-state="failed"] .eyes-worried {
+  display: block;
+}
+
+/* Orbit mouth. */
+.presence-face .mouth-flat,
+.presence-face .mouth-talk {
+  display: none;
+}
+.presence-face[data-state="thinking"] .mouth-smile,
+.presence-face[data-state="working"] .mouth-smile,
+.presence-face[data-state="waiting_for_approval"] .mouth-smile,
+.presence-face[data-state="waiting_for_input"] .mouth-smile,
+.presence-face[data-state="speaking"] .mouth-smile,
+.presence-face[data-state="failed"] .mouth-smile,
+.presence-face[data-state="cancelled"] .mouth-smile {
+  display: none;
+}
+.presence-face[data-state="thinking"] .mouth-flat,
+.presence-face[data-state="working"] .mouth-flat,
+.presence-face[data-state="waiting_for_approval"] .mouth-flat,
+.presence-face[data-state="waiting_for_input"] .mouth-flat,
+.presence-face[data-state="failed"] .mouth-flat,
+.presence-face[data-state="cancelled"] .mouth-flat {
+  display: block;
+}
+.presence-face[data-state="speaking"] .mouth-flat {
+  display: none;
+}
+.presence-face[data-state="speaking"] .mouth-talk {
+  display: block;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.presence-face[data-mouth="0"] .mouth-talk { transform: scaleY(0.28); }
+.presence-face[data-mouth="1"] .mouth-talk { transform: scaleY(0.55); }
+.presence-face[data-mouth="2"] .mouth-talk { transform: scaleY(0.82); }
+.presence-face[data-mouth="3"] .mouth-talk { transform: scaleY(1); }
+
+/* Beaks (Mira). */
+.presence-face .beak-open {
+  display: none;
+}
+.presence-face[data-state="speaking"] .beak-closed {
+  display: none;
+}
+.presence-face[data-state="speaking"] .beak-open {
+  display: block;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.presence-face[data-mouth="0"] .beak-open { transform: scaleY(0.55); }
+.presence-face[data-mouth="1"] .beak-open { transform: scaleY(0.72); }
+.presence-face[data-mouth="2"] .beak-open { transform: scaleY(0.88); }
+.presence-face[data-mouth="3"] .beak-open { transform: scaleY(1); }
+
+/* Cheeks and sparkles. */
+.presence-face .cheek {
+  opacity: 0;
+}
+.presence-face[data-state="idle"] .cheek,
+.presence-face[data-state="speaking"] .cheek,
+.presence-face[data-state="done"] .cheek,
+.presence-face[data-state="thinking"] .cheek {
+  opacity: 1;
+}
+.presence-face .sparkle {
+  opacity: 0;
+}
+.presence-face[data-state="done"] .sparkle,
+.presence-face .figure-inner.reaction-cheer .sparkle {
+  opacity: 1;
+  animation: sparkle-pop 0.9s ease-in-out infinite alternate;
+}
+.presence-face .figure-inner.reaction-cheer .sparkle-two {
+  animation-delay: 0.18s;
+}
+
+/* State props: one clear badge per consequential state. */
+.presence-face .prop-think,
+.presence-face .prop-work,
+.presence-face .prop-approval,
+.presence-face .prop-input,
+.presence-face .prop-done,
+.presence-face .prop-failed,
+.presence-face .prop-cancel {
+  opacity: 0;
+}
+.presence-face[data-state="thinking"] .prop-think,
+.presence-face[data-state="working"] .prop-work,
+.presence-face[data-state="waiting_for_approval"] .prop-approval,
+.presence-face[data-state="waiting_for_input"] .prop-input,
+.presence-face[data-state="done"] .prop-done,
+.presence-face[data-state="failed"] .prop-failed,
+.presence-face[data-state="cancelled"] .prop-cancel {
+  opacity: 1;
+}
+
+/* ---------------- Orbit ---------------- */
+
+.presence-face[data-skin="orbit"] .orbit-rotor {
+  transform-box: view-box;
+  transform-origin: 180px 186px;
+  animation: orbit-spin 26s linear infinite;
+}
+.presence-face[data-skin="orbit"] .orbit-ring {
+  transform-box: view-box;
+  transform-origin: 180px 186px;
+  animation: orbit-spin-reverse 40s linear infinite;
+}
+.presence-face[data-skin="orbit"] .figure-inner {
+  transform-origin: 50% 88%;
+}
+.presence-face[data-skin="orbit"] .arm-left {
+  transform-box: view-box;
+  transform-origin: 74px 222px;
+}
+.presence-face[data-skin="orbit"] .arm-right {
+  transform-box: view-box;
+  transform-origin: 286px 222px;
+}
+.presence-face[data-skin="orbit"] .antenna-orb {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.presence-face[data-skin="orbit"][data-state="idle"] .antenna-orb {
+  animation: orb-pulse 2.8s ease-in-out infinite;
+}
+.presence-face[data-skin="orbit"][data-state="thinking"] .figure-inner {
+  animation: orbit-breathe 2.4s ease-in-out infinite;
+}
+.presence-face[data-skin="orbit"][data-state="thinking"] .antenna-orb {
+  animation: orb-pulse 1.2s ease-in-out infinite;
+}
+.presence-face[data-skin="orbit"][data-state="working"] .figure-inner {
+  animation: orbit-bob 1.05s ease-in-out infinite;
+}
+.presence-face[data-skin="orbit"][data-state="working"] .arm-left {
+  animation: orbit-arm-left 1.05s ease-in-out infinite;
+}
+.presence-face[data-skin="orbit"][data-state="working"] .arm-right {
+  animation: orbit-arm-right 1.05s ease-in-out infinite;
+}
+.presence-face[data-skin="orbit"][data-state="working"] .prop-work {
+  animation: prop-pulse 1.05s ease-in-out infinite;
+}
+.presence-face[data-skin="orbit"][data-state="waiting_for_approval"] .figure-inner {
+  transform: translateY(-4px) rotate(-1.2deg);
+}
+.presence-face[data-skin="orbit"][data-state="waiting_for_input"] .figure-inner {
+  transform: rotate(1.6deg);
+}
+.presence-face[data-skin="orbit"][data-state="speaking"] .figure-inner {
+  animation: orbit-talk 0.62s ease-in-out infinite;
+}
+.presence-face[data-skin="orbit"][data-state="done"] .figure-inner {
+  transform: translateY(-3px);
+}
+.presence-face[data-skin="orbit"][data-state="failed"] .figure-inner {
+  transform: translateY(7px);
+}
+.presence-face[data-skin="orbit"][data-state="failed"] .arm-left,
+.presence-face[data-skin="orbit"][data-state="cancelled"] .arm-left {
+  transform: rotate(12deg);
+}
+.presence-face[data-skin="orbit"][data-state="failed"] .arm-right,
+.presence-face[data-skin="orbit"][data-state="cancelled"] .arm-right {
+  transform: rotate(-12deg);
+}
+.presence-face[data-skin="orbit"][data-state="cancelled"] .figure-inner {
+  transform: translateY(4px) scale(0.98);
+}
+.presence-face[data-skin="orbit"][data-state="cancelled"] svg {
+  filter: saturate(0.55);
+}
+
+/* ---------------- Mira ---------------- */
+
+.presence-face[data-skin="mira"] .figure-inner {
+  transform-box: view-box;
+  transform-origin: 256px 440px;
+}
+.presence-face[data-skin="mira"] .mira-head {
+  transform-box: view-box;
+  transform-origin: 256px 270px;
+}
+.presence-face[data-skin="mira"] .mira-page {
+  transform-box: view-box;
+  transform-origin: 370px 330px;
+}
+.presence-face[data-skin="mira"] .wing-left {
+  transform-box: view-box;
+  transform-origin: 165px 290px;
+}
+.presence-face[data-skin="mira"] .wing-right {
+  transform-box: view-box;
+  transform-origin: 350px 290px;
+}
+.presence-face[data-skin="mira"] .pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+.presence-face[data-skin="mira"][data-state="idle"] .mira-tail {
+  transform-box: view-box;
+  transform-origin: 300px 400px;
+  animation: tail-flick 4.4s ease-in-out infinite;
+}
+.presence-face[data-skin="mira"][data-state="thinking"] .mira-head {
+  transform: translateY(-5px) rotate(-4deg);
+}
+.presence-face[data-skin="mira"][data-state="thinking"] .eyes-normal .pupil {
+  transform: translate(-6px, -8px);
+}
+.presence-face[data-skin="mira"][data-state="thinking"] .mira-page {
+  transform: translateY(8px) rotate(3deg);
+}
+.presence-face[data-skin="mira"][data-state="working"] .figure-inner {
+  animation: mira-bob 1.15s ease-in-out infinite;
+}
+.presence-face[data-skin="mira"][data-state="working"] .mira-page {
+  animation: page-flutter 1.15s ease-in-out infinite;
+}
+.presence-face[data-skin="mira"][data-state="working"] .wing-right {
+  transform: rotate(-7deg);
+}
+.presence-face[data-skin="mira"][data-state="waiting_for_approval"] .mira-page {
+  transform: translateY(-28px) rotate(-4deg);
+}
+.presence-face[data-skin="mira"][data-state="waiting_for_approval"] .wing-right {
+  transform: rotate(-10deg);
+}
+.presence-face[data-skin="mira"][data-state="waiting_for_input"] .mira-head {
+  transform: rotate(5deg) translateY(-2px);
+}
+.presence-face[data-skin="mira"][data-state="waiting_for_input"] .mira-page {
+  transform: translateY(4px) rotate(4deg);
+}
+.presence-face[data-skin="mira"][data-state="speaking"] .mira-head {
+  transform: translateY(-3px);
+}
+.presence-face[data-skin="mira"][data-state="speaking"] .mira-page {
+  transform: translateY(10px) rotate(5deg);
+  opacity: 0.9;
+}
+.presence-face[data-skin="mira"][data-state="done"] .mira-head {
+  transform: translateY(-4px) rotate(-2deg);
+}
+.presence-face[data-skin="mira"][data-state="done"] .mira-page {
+  transform: translateY(-8px) rotate(-3deg);
+}
+.presence-face[data-skin="mira"][data-state="failed"] .mira-head {
+  transform: translateY(6px) rotate(1.5deg);
+}
+.presence-face[data-skin="mira"][data-state="failed"] .wing-left {
+  transform: rotate(11deg);
+}
+.presence-face[data-skin="mira"][data-state="failed"] .wing-right {
+  transform: rotate(-11deg);
+}
+.presence-face[data-skin="mira"][data-state="failed"] .mira-page {
+  transform: translateY(14px) rotate(6deg);
+  opacity: 0.72;
+}
+.presence-face[data-skin="mira"][data-state="cancelled"] .mira-head {
+  transform: translateY(3px);
+}
+.presence-face[data-skin="mira"][data-state="cancelled"] .wing-left {
+  transform: rotate(6deg);
+}
+.presence-face[data-skin="mira"][data-state="cancelled"] .wing-right {
+  transform: rotate(-6deg);
+}
+.presence-face[data-skin="mira"][data-state="cancelled"] .mira-page {
+  transform: translateY(12px) rotate(5deg);
+  opacity: 0.78;
+}
+.presence-face[data-skin="mira"][data-state="cancelled"] svg {
+  filter: saturate(0.6);
+}
+
+/* ---------------- One-shot reactions ---------------- */
+
+.presence-face[data-skin="orbit"] .figure-inner.reaction-nod { animation: orbit-nod 0.62s ease-in-out 1; }
+.presence-face[data-skin="orbit"] .figure-inner.reaction-wave .arm-right { animation: orbit-wave 0.8s ease-in-out 1; }
+.presence-face[data-skin="orbit"] .figure-inner.reaction-shrug .arm-left { animation: orbit-shrug-left 0.75s ease-in-out 1; }
+.presence-face[data-skin="orbit"] .figure-inner.reaction-shrug .arm-right { animation: orbit-shrug-right 0.75s ease-in-out 1; }
+.presence-face[data-skin="orbit"] .figure-inner.reaction-cheer { animation: orbit-cheer 0.8s ease-in-out 1; }
+.presence-face[data-skin="orbit"] .figure-inner.reaction-concern { animation: orbit-concern 0.9s ease-in-out 1; }
+
+.presence-face[data-skin="mira"] .figure-inner.reaction-nod .mira-head { animation: mira-nod 0.62s ease-in-out 1; }
+.presence-face[data-skin="mira"] .figure-inner.reaction-wave .wing-right { animation: mira-wave 0.85s ease-in-out 1; }
+.presence-face[data-skin="mira"] .figure-inner.reaction-shrug .wing-left { animation: mira-shrug-left 0.75s ease-in-out 1; }
+.presence-face[data-skin="mira"] .figure-inner.reaction-shrug .wing-right { animation: mira-shrug-right 0.75s ease-in-out 1; }
+.presence-face[data-skin="mira"] .figure-inner.reaction-cheer { animation: mira-cheer 0.85s ease-in-out 1; }
+.presence-face[data-skin="mira"] .figure-inner.reaction-concern .mira-head { animation: mira-concern 0.9s ease-in-out 1; }
+
+/* ---------------- Keyframes ---------------- */
+
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-spin-reverse { to { transform: rotate(-360deg); } }
+@keyframes orb-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+@keyframes orbit-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.012); } }
+@keyframes orbit-bob { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(-9px) rotate(0.6deg); } }
+@keyframes orbit-arm-left { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+@keyframes orbit-arm-right { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
+@keyframes prop-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes orbit-talk { 0%, 100% { transform: translateY(0) rotate(-0.5deg); } 50% { transform: translateY(-5px) rotate(0.7deg); } }
+@keyframes orbit-nod { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(13px); } 70% { transform: translateY(-3px); } }
+@keyframes orbit-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-52deg); } 50% { transform: rotate(-18deg); } 75% { transform: rotate(-48deg); } }
+@keyframes orbit-shrug-left { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(38deg); } }
+@keyframes orbit-shrug-right { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(-38deg); } }
+@keyframes orbit-cheer { 0%, 100% { transform: translateY(0) scale(1); } 35% { transform: translateY(-24px) scale(1.04); } 65% { transform: translateY(0) scale(0.98); } 82% { transform: translateY(-8px); } }
+@keyframes orbit-concern { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-5deg) translateY(2px); } 65% { transform: rotate(3deg); } }
+
+@keyframes tail-flick { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
+@keyframes mira-bob { 0%, 100% { transform: translateY(0) rotate(-0.5deg); } 50% { transform: translateY(-10px) rotate(0.5deg); } }
+@keyframes page-flutter { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(4deg); } }
+@keyframes mira-nod { 0%, 100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(11px) rotate(2deg); } 70% { transform: translateY(-3px) rotate(-1deg); } }
+@keyframes mira-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-58deg); } 50% { transform: rotate(-20deg); } 75% { transform: rotate(-52deg); } }
+@keyframes mira-shrug-left { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(26deg); } }
+@keyframes mira-shrug-right { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(-26deg); } }
+@keyframes mira-cheer { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-22px); } 65% { transform: translateY(0); } 82% { transform: translateY(-8px); } }
+@keyframes mira-concern { 0%, 100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(4px) rotate(-6deg); } 70% { transform: translateY(0) rotate(3deg); } }
+@keyframes sparkle-pop { from { transform: scale(0.8) rotate(-6deg); opacity: 0.45; } to { transform: scale(1.12) rotate(6deg); opacity: 1; } }
+
+/* ---------------- Calm, reduced motion, stale ---------------- */
+
+.presence-face[data-calm="true"] *,
+.presence-face[data-calm="true"] *::before,
+.presence-face[data-calm="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.presence-face[data-calm="true"][data-state="thinking"] .figure-inner,
+.presence-face[data-calm="true"][data-state="working"] .figure-inner,
+.presence-face[data-calm="true"][data-state="speaking"] .figure-inner {
+  transform: none;
+}
+
+.presence-face[data-stale="true"] .orbit-rotor,
+.presence-face[data-stale="true"] .orbit-ring,
+.presence-face[data-stale="true"] .figure-inner,
+.presence-face[data-stale="true"] .mira-page,
+.presence-face[data-stale="true"] .prop,
+.presence-face[data-stale="true"] .antenna-orb,
+.presence-face[data-stale="true"] .mira-tail,
+.presence-face[data-stale="true"] .sparkle {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presence-face *,
+  .presence-face *::before,
+  .presence-face *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/michaelatamuk/avatar/protocol/avatar-presence-v1.schema.json",
+  "title": "Avatar Presence Protocol v1",
+  "description": "Versioned presence messages carried over Avatar's local HTTP ingest, SSE and WebSocket reads.",
+  "oneOf": [
+    { "$ref": "#/$defs/presence" },
+    { "$ref": "#/$defs/bye" },
+    { "$ref": "#/$defs/hello" },
+    { "$ref": "#/$defs/ping" },
+    { "$ref": "#/$defs/pong" },
+    { "$ref": "#/$defs/error" }
+  ],
+  "$defs": {
+    "runId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "messageId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$"
+    },
+    "chipId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,39}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "thinking",
+        "working",
+        "waiting_for_approval",
+        "waiting_for_input",
+        "speaking",
+        "done",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "mood": {
+      "type": "array",
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["calm", "focused", "curious", "concerned", "pleased", "playful"]
+      }
+    },
+    "reaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": ["nod", "wave", "shrug", "cheer", "concern"]
+        }
+      }
+    },
+    "speech": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "mode"],
+          "properties": {
+            "text": { "type": "string", "maxLength": 2000 },
+            "mode": { "type": "string", "enum": ["replace", "append", "final"] },
+            "lang": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+            }
+          }
+        }
+      ]
+    },
+    "chip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "label", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/chipId" },
+        "kind": { "type": "string", "enum": ["tool", "step", "approval", "input", "team", "model"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "running", "done", "failed", "waiting", "skipped"]
+        },
+        "detail": { "type": "string", "maxLength": 160 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter"],
+      "properties": {
+        "adapter": { "$ref": "#/$defs/slug" },
+        "event": { "$ref": "#/$defs/slug" }
+      }
+    },
+    "errorBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "ref": { "type": "string", "maxLength": 120 }
+      }
+    },
+    "presence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "version", "type", "id", "run_id", "seq", "ts", "state"],
+      "properties": {
+        "protocol": { "const": "avatar.presence" },
+        "version": { "const": 1 },
+        "type": { "const": "presence" },
+        "id": { "$ref": "#/$defs/messageId" },
+        "run_id": { "$ref": "#/$defs/runId" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "ts": { "$ref": "#/$defs/timestamp" },
+        "state": { "$ref": "#/$defs/state" },
+        "mood": { "$ref": "#/$defs/mood" },
+        "reaction": { "$ref": "#/$defs/reaction" },
+        "speech": { "$ref": "#/$defs/speech" },
+        "chips": { "type": "array", "maxItems": 12, "items": { "$ref": "#/$defs/chip" } },
+        "chips_remove": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "$ref": "#/$defs/chipId" }
+        },
+        "detail": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "maxLength": 280 }
+          ]
+        },
+        "run_title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "bye": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "version", "type", "id", "run_id", "seq", "ts"],
+      "properties": {
+        "protocol": { "const": "avatar.presence" },
+        "version": { "const": 1 },
+        "type": { "const": "bye" },
+        "id": { "$ref": "#/$defs/messageId" },
+        "run_id": { "$ref": "#/$defs/runId" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "ts": { "$ref": "#/$defs/timestamp" },
+        "reason": { "type": "string", "maxLength": 80 }
+      }
+    },
+    "hello": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "version", "type", "id", "run_id", "ts", "server", "last_seq", "closed"],
+      "properties": {
+        "protocol": { "const": "avatar.presence" },
+        "version": { "const": 1 },
+        "type": { "const": "hello" },
+        "id": { "$ref": "#/$defs/messageId" },
+        "run_id": { "$ref": "#/$defs/runId" },
+        "ts": { "$ref": "#/$defs/timestamp" },
+        "server": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "last_seq": { "type": "integer", "minimum": -1 },
+        "closed": { "type": "boolean" }
+      }
+    },
+    "ping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "version", "type", "id", "run_id", "ts"],
+      "properties": {
+        "protocol": { "const": "avatar.presence" },
+        "version": { "const": 1 },
+        "type": { "const": "ping" },
+        "id": { "$ref": "#/$defs/messageId" },
+        "run_id": { "$ref": "#/$defs/runId" },
+        "ts": { "$ref": "#/$defs/timestamp" },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{0,64}$"
+        }
+      }
+    },
+    "pong": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "version", "type", "id", "run_id", "ts"],
+      "properties": {
+        "protocol": { "const": "avatar.presence" },
+        "version": { "const": 1 },
+        "type": { "const": "pong" },
+        "id": { "$ref": "#/$defs/messageId" },
+        "run_id": { "$ref": "#/$defs/runId" },
+        "ts": { "$ref": "#/$defs/timestamp" },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{0,64}$"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "version", "type", "id", "run_id", "ts", "error"],
+      "properties": {
+        "protocol": { "const": "avatar.presence" },
+        "version": { "const": 1 },
+        "type": { "const": "error" },
+        "id": { "$ref": "#/$defs/messageId" },
+        "run_id": { "$ref": "#/$defs/runId" },
+        "ts": { "$ref": "#/$defs/timestamp" },
+        "error": { "$ref": "#/$defs/errorBody" }
+      }
+    }
+  }
+}

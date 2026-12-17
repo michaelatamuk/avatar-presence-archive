@@ -1,0 +1,122 @@
+[project]
+name = "openjiuwen-avatar"
+version = "0.1.0"
+description = "Avatar — the presence layer for openJiuwen agents."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Michael" }]
+keywords = ["openjiuwen", "agents", "presence", "avatar", "protocol"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "pydantic>=2.9,<3",
+  "jsonschema>=4.20,<5",
+  "httpx>=0.27,<1",
+  "websockets>=12,<16",
+  "filelock>=3.13,<4",
+]
+
+[project.optional-dependencies]
+openjiuwen = [
+  "openjiuwen>=0.1.21,<0.2",
+  "httpx>=0.24",
+  "jsonschema-path",
+  "tqdm",
+  # openjiuwen 0.1.22 imports opentelemetry.exporter from the harness rails package
+  # without declaring the exporter distribution; pin it here so the public rail
+  # imports resolve in a clean project venv.
+  "opentelemetry-exporter-otlp-proto-common>=1.27",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.24",
+  "pytest-cov>=5.0",
+  "hypothesis>=6.100",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "bandit>=1.7",
+  "pip-audit>=2.7",
+]
+
+[project.scripts]
+avatar = "avatar.interfaces.cli.main:main"
+avatar-adapter = "avatar.interfaces.cli.adapter_main:main"
+
+[project.urls]
+Repository = "https://github.com/michaelatamuk/avatar"
+Issues = "https://github.com/michaelatamuk/avatar/issues"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/avatar"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/avatar/static" = "avatar/static"
+"src/avatar/protocol/avatar-presence-v1.schema.json" = "avatar/protocol/avatar-presence-v1.schema.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/avatar", "README.md", "LICENSE", "docs", "tests/fixtures"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["src/avatar/static", "web", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "C4", "DTZ", "T20", "S"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S603", "S607", "T20"]
+"src/avatar/interfaces/cli/**" = ["E501", "T201", "S603", "S607"]
+"src/avatar/adapters/**" = ["E501", "S603", "S607"]
+"src/avatar/demo_fixtures.py" = ["E501"]
+"src/avatar/interfaces/server/*.py" = ["S104"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+warn_unreachable = true
+show_error_codes = true
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["openjiuwen.*", "filelock.*", "jsonschema.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["avatar.adapters.openjiuwen.rail", "avatar.adapters.openjiuwen.demo_agent"]
+disallow_subclassing_any = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"
+markers = [
+  "integration: integration tests",
+  "live: requires a real model credential and network",
+  "openjiuwen: requires the openjiuwen extra",
+  "browser: requires Playwright and a running browser",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["avatar"]
+omit = ["avatar/static/*", "avatar/adapters/openjiuwen/demo_agent.py"]
+
+[tool.coverage.report]
+skip_covered = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:"]

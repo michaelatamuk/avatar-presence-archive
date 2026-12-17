@@ -1,0 +1,228 @@
+{
+  "name": "approval_flow",
+  "messages": [
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_000",
+      "run_id": "fixture-golden",
+      "seq": 0,
+      "ts": "2026-12-17T10:00:00.000Z",
+      "state": "idle",
+      "run_title": "Release status note",
+      "source": {
+        "adapter": "fixture",
+        "event": "start"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_001",
+      "run_id": "fixture-golden",
+      "seq": 1,
+      "ts": "2026-12-17T10:00:01.000Z",
+      "state": "thinking",
+      "detail": "Reading the request."
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_002",
+      "run_id": "fixture-golden",
+      "seq": 2,
+      "ts": "2026-12-17T10:00:02.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "tool_lookup",
+          "kind": "tool",
+          "label": "lookup_release_status",
+          "status": "running"
+        }
+      ],
+      "detail": "Checking the release checklist."
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_003",
+      "run_id": "fixture-golden",
+      "seq": 3,
+      "ts": "2026-12-17T10:00:03.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "nod"
+      },
+      "chips": [
+        {
+          "id": "tool_lookup",
+          "kind": "tool",
+          "label": "lookup_release_status",
+          "status": "done",
+          "detail": "Checklist is green."
+        }
+      ],
+      "detail": "Checklist found; preparing the note."
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_004",
+      "run_id": "fixture-golden",
+      "seq": 4,
+      "ts": "2026-12-17T10:00:04.000Z",
+      "state": "waiting_for_approval",
+      "speech": {
+        "text": "The note is ready for your decision.",
+        "mode": "replace",
+        "lang": "en"
+      },
+      "detail": "Your decision is made in the agent console: approve or decline publish_release_note.",
+      "chips": [
+        {
+          "id": "approval_publish",
+          "kind": "approval",
+          "label": "publish_release_note",
+          "status": "waiting"
+        }
+      ],
+      "source": {
+        "adapter": "fixture",
+        "event": "approval_waiting"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_005",
+      "run_id": "fixture-golden",
+      "seq": 5,
+      "ts": "2026-12-17T10:00:05.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "nod"
+      },
+      "chips": [
+        {
+          "id": "approval_publish",
+          "kind": "approval",
+          "label": "publish_release_note",
+          "status": "running"
+        }
+      ],
+      "detail": "Approved in the agent console; publishing the local note."
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_006",
+      "run_id": "fixture-golden",
+      "seq": 6,
+      "ts": "2026-12-17T10:00:06.000Z",
+      "state": "speaking",
+      "speech": {
+        "text": "Release check passed. A short status note is ready.",
+        "mode": "final",
+        "lang": "en"
+      },
+      "chips": [
+        {
+          "id": "approval_publish",
+          "kind": "approval",
+          "label": "publish_release_note",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_007",
+      "run_id": "fixture-golden",
+      "seq": 7,
+      "ts": "2026-12-17T10:00:07.000Z",
+      "state": "done",
+      "reaction": {
+        "name": "wave"
+      },
+      "detail": "Run completed."
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "bye",
+      "id": "msg_008",
+      "run_id": "fixture-golden",
+      "seq": 8,
+      "ts": "2026-12-17T10:00:08.000Z",
+      "reason": "completed"
+    }
+  ],
+  "expected": {
+    "state": "done",
+    "seq": 8,
+    "last_message_id": "msg_008",
+    "mood": [],
+    "speech": {
+      "text": "Release check passed. A short status note is ready.",
+      "lang": "en",
+      "final": true
+    },
+    "chips": [
+      {
+        "id": "tool_lookup",
+        "kind": "tool",
+        "label": "lookup_release_status",
+        "status": "done",
+        "detail": "Checklist is green."
+      },
+      {
+        "id": "approval_publish",
+        "kind": "approval",
+        "label": "publish_release_note",
+        "status": "done",
+        "detail": null
+      }
+    ],
+    "detail": "Run completed.",
+    "run_title": "Release status note",
+    "reaction": {
+      "name": "wave",
+      "seq": 7
+    },
+    "reactions": [
+      {
+        "seq": 3,
+        "ts": "2026-12-17T10:00:03.000Z",
+        "name": "nod"
+      },
+      {
+        "seq": 5,
+        "ts": "2026-12-17T10:00:05.000Z",
+        "name": "nod"
+      },
+      {
+        "seq": 7,
+        "ts": "2026-12-17T10:00:07.000Z",
+        "name": "wave"
+      }
+    ],
+    "source": {
+      "adapter": "fixture",
+      "event": "approval_waiting"
+    },
+    "closed": true,
+    "bye_reason": "completed",
+    "messages": 9,
+    "updated_at": "2026-12-17T10:00:08.000Z"
+  }
+}

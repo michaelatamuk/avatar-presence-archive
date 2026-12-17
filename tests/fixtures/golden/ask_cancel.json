@@ -1,0 +1,108 @@
+{
+  "name": "ask_cancel",
+  "messages": [
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_000",
+      "run_id": "fixture-golden",
+      "seq": 0,
+      "ts": "2026-12-17T10:00:00.000Z",
+      "state": "idle",
+      "run_title": "Clarify the audience"
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_001",
+      "run_id": "fixture-golden",
+      "seq": 1,
+      "ts": "2026-12-17T10:00:01.000Z",
+      "state": "waiting_for_input",
+      "detail": "Needs your answer in the agent console.",
+      "chips": [
+        {
+          "id": "input_audience",
+          "kind": "input",
+          "label": "audience",
+          "status": "waiting"
+        }
+      ],
+      "speech": {
+        "text": "Who is this note for?",
+        "mode": "replace"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_002",
+      "run_id": "fixture-golden",
+      "seq": 2,
+      "ts": "2026-12-17T10:00:02.000Z",
+      "state": "working",
+      "detail": "Answer received; continuing.",
+      "chips": [
+        {
+          "id": "input_audience",
+          "kind": "input",
+          "label": "audience",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_003",
+      "run_id": "fixture-golden",
+      "seq": 3,
+      "ts": "2026-12-17T10:00:03.000Z",
+      "state": "cancelled",
+      "detail": "Run was cancelled before completion."
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "bye",
+      "id": "msg_004",
+      "run_id": "fixture-golden",
+      "seq": 4,
+      "ts": "2026-12-17T10:00:04.000Z",
+      "reason": "cancelled"
+    }
+  ],
+  "expected": {
+    "state": "cancelled",
+    "seq": 4,
+    "last_message_id": "msg_004",
+    "mood": [],
+    "speech": {
+      "text": "Who is this note for?",
+      "lang": null,
+      "final": false
+    },
+    "chips": [
+      {
+        "id": "input_audience",
+        "kind": "input",
+        "label": "audience",
+        "status": "done",
+        "detail": null
+      }
+    ],
+    "detail": "Run was cancelled before completion.",
+    "run_title": "Clarify the audience",
+    "reaction": null,
+    "reactions": [],
+    "source": null,
+    "closed": true,
+    "bye_reason": "cancelled",
+    "messages": 5,
+    "updated_at": "2026-12-17T10:00:04.000Z"
+  }
+}

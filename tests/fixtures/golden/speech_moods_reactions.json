@@ -1,0 +1,361 @@
+{
+  "name": "speech_moods_reactions",
+  "messages": [
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_000",
+      "run_id": "fixture-golden",
+      "seq": 0,
+      "ts": "2026-12-17T10:00:00.000Z",
+      "state": "idle",
+      "run_title": "Speech, moods and reactions",
+      "mood": [
+        "calm",
+        "focused"
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_001",
+      "run_id": "fixture-golden",
+      "seq": 1,
+      "ts": "2026-12-17T10:00:01.000Z",
+      "state": "working",
+      "mood": [],
+      "speech": {
+        "text": "Hello",
+        "mode": "replace",
+        "lang": "en"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_002",
+      "run_id": "fixture-golden",
+      "seq": 2,
+      "ts": "2026-12-17T10:00:02.000Z",
+      "state": "working",
+      "speech": {
+        "text": ", world",
+        "mode": "append",
+        "lang": "fr"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_003",
+      "run_id": "fixture-golden",
+      "seq": 3,
+      "ts": "2026-12-17T10:00:03.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "nod"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_004",
+      "run_id": "fixture-golden",
+      "seq": 4,
+      "ts": "2026-12-17T10:00:04.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "wave"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_005",
+      "run_id": "fixture-golden",
+      "seq": 5,
+      "ts": "2026-12-17T10:00:05.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "shrug"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_006",
+      "run_id": "fixture-golden",
+      "seq": 6,
+      "ts": "2026-12-17T10:00:06.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "cheer"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_007",
+      "run_id": "fixture-golden",
+      "seq": 7,
+      "ts": "2026-12-17T10:00:07.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "concern"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_008",
+      "run_id": "fixture-golden",
+      "seq": 8,
+      "ts": "2026-12-17T10:00:08.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "nod"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_009",
+      "run_id": "fixture-golden",
+      "seq": 9,
+      "ts": "2026-12-17T10:00:09.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "wave"
+      },
+      "speech": {
+        "text": "!",
+        "mode": "final"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_010",
+      "run_id": "fixture-golden",
+      "seq": 10,
+      "ts": "2026-12-17T10:00:10.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "shrug"
+      },
+      "speech": {
+        "text": "ignored",
+        "mode": "append"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_011",
+      "run_id": "fixture-golden",
+      "seq": 11,
+      "ts": "2026-12-17T10:00:11.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "cheer"
+      },
+      "speech": {
+        "text": "Fresh",
+        "mode": "replace"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_012",
+      "run_id": "fixture-golden",
+      "seq": 12,
+      "ts": "2026-12-17T10:00:12.000Z",
+      "state": "working",
+      "reaction": {
+        "name": "concern"
+      },
+      "speech": {
+        "text": "",
+        "mode": "final"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_013",
+      "run_id": "fixture-golden",
+      "seq": 13,
+      "ts": "2026-12-17T10:00:13.000Z",
+      "state": "working",
+      "speech": null
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_014",
+      "run_id": "fixture-golden",
+      "seq": 14,
+      "ts": "2026-12-17T10:00:14.000Z",
+      "state": "working",
+      "speech": {
+        "text": "",
+        "mode": "final"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_015",
+      "run_id": "fixture-golden",
+      "seq": 15,
+      "ts": "2026-12-17T10:00:15.000Z",
+      "state": "speaking",
+      "mood": [
+        "pleased",
+        "curious"
+      ],
+      "speech": {
+        "text": "xxxxxxxxxxxx",
+        "mode": "replace"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_016",
+      "run_id": "fixture-golden",
+      "seq": 16,
+      "ts": "2026-12-17T10:00:16.000Z",
+      "state": "speaking",
+      "speech": {
+        "text": "yyyyyyyyyyyy",
+        "mode": "append"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_017",
+      "run_id": "fixture-golden",
+      "seq": 17,
+      "ts": "2026-12-17T10:00:17.000Z",
+      "state": "done",
+      "speech": {
+        "text": "zzzzzzzzzzzz",
+        "mode": "append"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_018",
+      "run_id": "fixture-golden",
+      "seq": 18,
+      "ts": "2026-12-17T10:00:18.000Z",
+      "state": "done",
+      "speech": {
+        "text": "final",
+        "mode": "final",
+        "lang": "de"
+      }
+    }
+  ],
+  "expected": {
+    "state": "done",
+    "seq": 18,
+    "last_message_id": "msg_018",
+    "mood": [
+      "pleased",
+      "curious"
+    ],
+    "speech": {
+      "text": "final",
+      "lang": "de",
+      "final": true
+    },
+    "chips": [],
+    "detail": null,
+    "run_title": "Speech, moods and reactions",
+    "reaction": {
+      "name": "concern",
+      "seq": 12
+    },
+    "reactions": [
+      {
+        "seq": 3,
+        "ts": "2026-12-17T10:00:03.000Z",
+        "name": "nod"
+      },
+      {
+        "seq": 4,
+        "ts": "2026-12-17T10:00:04.000Z",
+        "name": "wave"
+      },
+      {
+        "seq": 5,
+        "ts": "2026-12-17T10:00:05.000Z",
+        "name": "shrug"
+      },
+      {
+        "seq": 6,
+        "ts": "2026-12-17T10:00:06.000Z",
+        "name": "cheer"
+      },
+      {
+        "seq": 7,
+        "ts": "2026-12-17T10:00:07.000Z",
+        "name": "concern"
+      },
+      {
+        "seq": 8,
+        "ts": "2026-12-17T10:00:08.000Z",
+        "name": "nod"
+      },
+      {
+        "seq": 9,
+        "ts": "2026-12-17T10:00:09.000Z",
+        "name": "wave"
+      },
+      {
+        "seq": 10,
+        "ts": "2026-12-17T10:00:10.000Z",
+        "name": "shrug"
+      },
+      {
+        "seq": 11,
+        "ts": "2026-12-17T10:00:11.000Z",
+        "name": "cheer"
+      },
+      {
+        "seq": 12,
+        "ts": "2026-12-17T10:00:12.000Z",
+        "name": "concern"
+      }
+    ],
+    "source": null,
+    "closed": false,
+    "bye_reason": null,
+    "messages": 19,
+    "updated_at": "2026-12-17T10:00:18.000Z"
+  }
+}

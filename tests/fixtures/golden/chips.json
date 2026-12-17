@@ -1,0 +1,606 @@
+{
+  "name": "chips",
+  "messages": [
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_000",
+      "run_id": "fixture-golden",
+      "seq": 0,
+      "ts": "2026-12-17T10:00:00.000Z",
+      "state": "working",
+      "run_title": "Chips",
+      "detail": "Initial."
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_001",
+      "run_id": "fixture-golden",
+      "seq": 1,
+      "ts": "2026-12-17T10:00:01.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c00",
+          "kind": "tool",
+          "label": "zero",
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_002",
+      "run_id": "fixture-golden",
+      "seq": 2,
+      "ts": "2026-12-17T10:00:02.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c01",
+          "kind": "step",
+          "label": "step 1",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_003",
+      "run_id": "fixture-golden",
+      "seq": 3,
+      "ts": "2026-12-17T10:00:03.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c02",
+          "kind": "step",
+          "label": "step 2",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_004",
+      "run_id": "fixture-golden",
+      "seq": 4,
+      "ts": "2026-12-17T10:00:04.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c03",
+          "kind": "step",
+          "label": "step 3",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_005",
+      "run_id": "fixture-golden",
+      "seq": 5,
+      "ts": "2026-12-17T10:00:05.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c04",
+          "kind": "step",
+          "label": "step 4",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_006",
+      "run_id": "fixture-golden",
+      "seq": 6,
+      "ts": "2026-12-17T10:00:06.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c05",
+          "kind": "step",
+          "label": "step 5",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_007",
+      "run_id": "fixture-golden",
+      "seq": 7,
+      "ts": "2026-12-17T10:00:07.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c06",
+          "kind": "step",
+          "label": "step 6",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_008",
+      "run_id": "fixture-golden",
+      "seq": 8,
+      "ts": "2026-12-17T10:00:08.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c07",
+          "kind": "step",
+          "label": "step 7",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_009",
+      "run_id": "fixture-golden",
+      "seq": 9,
+      "ts": "2026-12-17T10:00:09.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c08",
+          "kind": "step",
+          "label": "step 8",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_010",
+      "run_id": "fixture-golden",
+      "seq": 10,
+      "ts": "2026-12-17T10:00:10.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c09",
+          "kind": "step",
+          "label": "step 9",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_011",
+      "run_id": "fixture-golden",
+      "seq": 11,
+      "ts": "2026-12-17T10:00:11.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c10",
+          "kind": "step",
+          "label": "step 10",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_012",
+      "run_id": "fixture-golden",
+      "seq": 12,
+      "ts": "2026-12-17T10:00:12.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c11",
+          "kind": "step",
+          "label": "step 11",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_013",
+      "run_id": "fixture-golden",
+      "seq": 13,
+      "ts": "2026-12-17T10:00:13.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c12",
+          "kind": "step",
+          "label": "step 12",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_014",
+      "run_id": "fixture-golden",
+      "seq": 14,
+      "ts": "2026-12-17T10:00:14.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c13",
+          "kind": "step",
+          "label": "step 13",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_015",
+      "run_id": "fixture-golden",
+      "seq": 15,
+      "ts": "2026-12-17T10:00:15.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c14",
+          "kind": "step",
+          "label": "step 14",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_016",
+      "run_id": "fixture-golden",
+      "seq": 16,
+      "ts": "2026-12-17T10:00:16.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c15",
+          "kind": "step",
+          "label": "step 15",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_017",
+      "run_id": "fixture-golden",
+      "seq": 17,
+      "ts": "2026-12-17T10:00:17.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c16",
+          "kind": "step",
+          "label": "step 16",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_018",
+      "run_id": "fixture-golden",
+      "seq": 18,
+      "ts": "2026-12-17T10:00:18.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c17",
+          "kind": "step",
+          "label": "step 17",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_019",
+      "run_id": "fixture-golden",
+      "seq": 19,
+      "ts": "2026-12-17T10:00:19.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c18",
+          "kind": "step",
+          "label": "step 18",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_020",
+      "run_id": "fixture-golden",
+      "seq": 20,
+      "ts": "2026-12-17T10:00:20.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c19",
+          "kind": "step",
+          "label": "step 19",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_021",
+      "run_id": "fixture-golden",
+      "seq": 21,
+      "ts": "2026-12-17T10:00:21.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c20",
+          "kind": "step",
+          "label": "step 20",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_022",
+      "run_id": "fixture-golden",
+      "seq": 22,
+      "ts": "2026-12-17T10:00:22.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c21",
+          "kind": "step",
+          "label": "step 21",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_023",
+      "run_id": "fixture-golden",
+      "seq": 23,
+      "ts": "2026-12-17T10:00:23.000Z",
+      "state": "working",
+      "chips": [
+        {
+          "id": "c20",
+          "kind": "step",
+          "label": "step 20 updated",
+          "status": "running",
+          "detail": "again"
+        }
+      ]
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_024",
+      "run_id": "fixture-golden",
+      "seq": 24,
+      "ts": "2026-12-17T10:00:24.000Z",
+      "state": "working",
+      "chips_remove": [
+        "c02",
+        "c03",
+        "missing"
+      ],
+      "chips": [
+        {
+          "id": "c25",
+          "kind": "tool",
+          "label": "new tool",
+          "status": "done"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "state": "working",
+    "seq": 24,
+    "last_message_id": "msg_024",
+    "mood": [],
+    "speech": null,
+    "chips": [
+      {
+        "id": "c04",
+        "kind": "step",
+        "label": "step 4",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c05",
+        "kind": "step",
+        "label": "step 5",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c06",
+        "kind": "step",
+        "label": "step 6",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c07",
+        "kind": "step",
+        "label": "step 7",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c08",
+        "kind": "step",
+        "label": "step 8",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c09",
+        "kind": "step",
+        "label": "step 9",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c10",
+        "kind": "step",
+        "label": "step 10",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c11",
+        "kind": "step",
+        "label": "step 11",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c12",
+        "kind": "step",
+        "label": "step 12",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c13",
+        "kind": "step",
+        "label": "step 13",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c14",
+        "kind": "step",
+        "label": "step 14",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c15",
+        "kind": "step",
+        "label": "step 15",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c16",
+        "kind": "step",
+        "label": "step 16",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c17",
+        "kind": "step",
+        "label": "step 17",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c18",
+        "kind": "step",
+        "label": "step 18",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c19",
+        "kind": "step",
+        "label": "step 19",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c21",
+        "kind": "step",
+        "label": "step 21",
+        "status": "done",
+        "detail": null
+      },
+      {
+        "id": "c20",
+        "kind": "step",
+        "label": "step 20 updated",
+        "status": "running",
+        "detail": "again"
+      },
+      {
+        "id": "c25",
+        "kind": "tool",
+        "label": "new tool",
+        "status": "done",
+        "detail": null
+      }
+    ],
+    "detail": "Initial.",
+    "run_title": "Chips",
+    "reaction": null,
+    "reactions": [],
+    "source": null,
+    "closed": false,
+    "bye_reason": null,
+    "messages": 25,
+    "updated_at": "2026-12-17T10:00:24.000Z"
+  }
+}

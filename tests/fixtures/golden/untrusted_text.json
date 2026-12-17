@@ -1,0 +1,119 @@
+{
+  "name": "untrusted_text",
+  "messages": [
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_000",
+      "run_id": "fixture-golden",
+      "seq": 0,
+      "ts": "2026-12-17T10:00:00.000Z",
+      "state": "idle",
+      "run_title": "<img src=x onerror=alert(1)>",
+      "detail": "<script>alert('detail')</script>",
+      "speech": {
+        "text": "<b onclick=\"alert(1)\">not bold</b> & <iframe src=//evil></iframe>",
+        "mode": "replace",
+        "lang": "en"
+      },
+      "source": {
+        "adapter": "fixture",
+        "event": "untrusted"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_001",
+      "run_id": "fixture-golden",
+      "seq": 1,
+      "ts": "2026-12-17T10:00:01.000Z",
+      "state": "working",
+      "detail": "Line one\nLine two\tTabbed — 安全 🚀 https://example.invalid/path?q=<x>",
+      "chips": [
+        {
+          "id": "tool_x",
+          "kind": "tool",
+          "label": "<img src=x onerror=alert(2)>",
+          "status": "done",
+          "detail": "\"><svg onload=alert(3)>"
+        }
+      ],
+      "reaction": {
+        "name": "nod"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_002",
+      "run_id": "fixture-golden",
+      "seq": 2,
+      "ts": "2026-12-17T10:00:02.000Z",
+      "state": "speaking",
+      "speech": {
+        "text": "javascript:alert(1) ' \" ` ${x} </script>",
+        "mode": "append"
+      }
+    },
+    {
+      "protocol": "avatar.presence",
+      "version": 1,
+      "type": "presence",
+      "id": "msg_003",
+      "run_id": "fixture-golden",
+      "seq": 3,
+      "ts": "2026-12-17T10:00:03.000Z",
+      "state": "done",
+      "detail": null,
+      "speech": {
+        "text": "",
+        "mode": "final"
+      }
+    }
+  ],
+  "expected": {
+    "state": "done",
+    "seq": 3,
+    "last_message_id": "msg_003",
+    "mood": [],
+    "speech": {
+      "text": "<b onclick=\"alert(1)\">not bold</b> & <iframe src=//evil></iframe>javascript:alert(1) ' \" ` ${x} </script>",
+      "lang": "en",
+      "final": true
+    },
+    "chips": [
+      {
+        "id": "tool_x",
+        "kind": "tool",
+        "label": "<img src=x onerror=alert(2)>",
+        "status": "done",
+        "detail": "\"><svg onload=alert(3)>"
+      }
+    ],
+    "detail": null,
+    "run_title": "<img src=x onerror=alert(1)>",
+    "reaction": {
+      "name": "nod",
+      "seq": 1
+    },
+    "reactions": [
+      {
+        "seq": 1,
+        "ts": "2026-12-17T10:00:01.000Z",
+        "name": "nod"
+      }
+    ],
+    "source": {
+      "adapter": "fixture",
+      "event": "untrusted"
+    },
+    "closed": false,
+    "bye_reason": null,
+    "messages": 4,
+    "updated_at": "2026-12-17T10:00:03.000Z"
+  }
+}

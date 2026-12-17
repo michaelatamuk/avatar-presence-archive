@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Avatar — the presence layer for openJiuwen agents</title>
+  <desc id="banner-desc">Avatar wordmark and protocol promise beside a dark presence canvas showing Orbit waiting for approval with a speech bubble.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e16"/>
+      <stop offset="0.55" stop-color="#080a10"/>
+      <stop offset="1" stop-color="#0d1119"/>
+    </linearGradient>
+    <radialGradient id="glow-lime" cx="76%" cy="34%" r="44%">
+      <stop offset="0" stop-color="#c9f56b" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#c9f56b" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#c9f56b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-coral" cx="8%" cy="96%" r="42%">
+      <stop offset="0" stop-color="#ff8a65" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ff8a65" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M 46 0 L 0 0 0 46" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="orbit-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffc24b" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#ffc24b" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#ffc24b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="card-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <style>
+      .sans { font-family: "Bahnschrift", "DIN Alternate", "Segoe UI", Arial, sans-serif; }
+      .body { font-family: "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "Cascadia Code", Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="520" fill="url(#bg)"/>
+  <rect width="1600" height="520" fill="url(#grid)"/>
+  <rect width="1600" height="520" fill="url(#glow-lime)"/>
+  <rect width="1600" height="520" fill="url(#glow-coral)"/>
+
+  <!-- Brand -->
+  <g transform="translate(84 66)">
+    <rect width="56" height="56" rx="17" fill="#0f1420" stroke="#ffffff" stroke-opacity="0.18"/>
+    <path d="M 12 29 Q 28 11 44 29 Q 28 47 12 29 Z" fill="none" stroke="#c9f56b" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="28" cy="29" r="6" fill="#c9f56b"/>
+    <circle cx="28" cy="29" r="2.5" fill="#0f1420"/>
+    <circle cx="45" cy="12" r="4.4" fill="#ff8a65"/>
+  </g>
+  <text x="156" y="103" fill="#f4f1e8" class="sans" font-size="34" font-weight="700" letter-spacing="0.5">Avatar</text>
+  <rect x="286" y="76" width="148" height="30" rx="15" fill="#c9f56b" fill-opacity="0.12" stroke="#c9f56b" stroke-opacity="0.28"/>
+  <text x="360" y="96" fill="#c9f56b" class="mono" font-size="11" font-weight="700" letter-spacing="2.2" text-anchor="middle">PRESENCE STUDIO</text>
+
+  <!-- Headline -->
+  <text x="82" y="222" fill="#f4f1e8" class="sans" font-size="72" font-weight="700" letter-spacing="-1.2">A face for every</text>
+  <text x="82" y="300" fill="#f4f1e8" class="sans" font-size="72" font-weight="700" letter-spacing="-1.2"><tspan fill="#c9f56b">openJiuwen</tspan> agent.</text>
+  <text x="85" y="354" fill="#9aa3b2" class="body" font-size="21">Avatar turns real runtime state into an expressive, readable presence —</text>
+  <text x="85" y="384" fill="#9aa3b2" class="body" font-size="21">and a small versioned protocol lets any agent surface show the same.</text>
+
+  <!-- State strip -->
+  <g class="mono" font-size="12.5" font-weight="600">
+    <rect x="85" y="430" width="118" height="36" rx="18" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+    <circle cx="106" cy="448" r="4.5" fill="#b7a6ff"/>
+    <text x="120" y="453" fill="#c7cdda">thinking</text>
+
+    <rect x="215" y="430" width="108" height="36" rx="18" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+    <circle cx="236" cy="448" r="4.5" fill="#5ee6b0"/>
+    <text x="250" y="453" fill="#c7cdda">working</text>
+
+    <rect x="335" y="430" width="216" height="36" rx="18" fill="#ffc24b" fill-opacity="0.14" stroke="#ffc24b" stroke-opacity="0.46"/>
+    <circle cx="356" cy="448" r="4.5" fill="#ffc24b"/>
+    <text x="370" y="453" fill="#ffd88a">waiting for approval</text>
+
+    <rect x="563" y="430" width="108" height="36" rx="18" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+    <circle cx="584" cy="448" r="4.5" fill="#c9f56b"/>
+    <text x="598" y="453" fill="#c7cdda">speaking</text>
+
+    <rect x="683" y="430" width="96" height="36" rx="18" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+    <circle cx="704" cy="448" r="4.5" fill="#5ee6b0"/>
+    <text x="718" y="453" fill="#c7cdda">done</text>
+  </g>
+
+  <!-- Presence canvas card -->
+  <g filter="url(#card-shadow)">
+    <rect x="944" y="58" width="580" height="404" rx="30" fill="#0f131d" stroke="#ffffff" stroke-opacity="0.14"/>
+  </g>
+  <rect x="945" y="59" width="578" height="402" rx="29" fill="url(#grid)" opacity="0.7"/>
+  <text x="976" y="98" fill="#667083" class="mono" font-size="10.5" font-weight="700" letter-spacing="2">PRESENCE CANVAS</text>
+  <circle cx="1474" cy="94" r="5" fill="#ffc24b"/>
+  <text x="1486" y="98" fill="#ffc24b" class="mono" font-size="10" font-weight="700" letter-spacing="1.4">WAITING</text>
+
+  <!-- Orbit character (amber waiting state) -->
+  <circle cx="1196" cy="238" r="158" fill="url(#orbit-halo)"/>
+  <circle cx="1196" cy="238" r="132" fill="none" stroke="#ffc24b" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="2 11" stroke-linecap="round"/>
+  <circle cx="1196" cy="108" r="6" fill="#ffc24b"/>
+  <circle cx="1318" cy="286" r="3.5" fill="#ffc24b" fill-opacity="0.6"/>
+  <ellipse cx="1196" cy="368" rx="92" ry="12" fill="#000000" opacity="0.45"/>
+
+  <path d="M 1100 302 C 1072 306 1060 330 1072 352" fill="none" stroke="#272c3b" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="1074" cy="354" r="11" fill="#272c3b"/>
+  <path d="M 1292 302 C 1320 306 1332 330 1320 352" fill="none" stroke="#272c3b" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="1318" cy="354" r="11" fill="#272c3b"/>
+
+  <line x1="1196" y1="170" x2="1196" y2="134" stroke="#6e7689" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="1196" cy="122" r="12" fill="#ffc24b"/>
+  <circle cx="1192" cy="118" r="3.4" fill="#ffffff" opacity="0.8"/>
+
+  <path d="M 1196 164 C 1262 164 1306 208 1306 268 C 1306 334 1262 378 1196 378 C 1130 378 1086 334 1086 268 C 1086 208 1130 164 1196 164 Z" fill="#eee8da"/>
+  <path d="M 1114 318 C 1132 358 1166 374 1196 374 C 1230 374 1264 358 1280 324 C 1256 350 1226 362 1196 362 C 1162 362 1132 348 1114 318 Z" fill="#b9b09c" opacity="0.42"/>
+  <path d="M 1122 240 C 1132 206 1160 186 1194 182" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+
+  <rect x="1112" y="204" width="168" height="116" rx="52" fill="#0b0e15"/>
+  <rect x="1112" y="204" width="168" height="116" rx="52" fill="none" stroke="#3a4256" stroke-width="3"/>
+  <rect x="1120" y="212" width="152" height="100" rx="44" fill="none" stroke="#ffc24b" stroke-width="2" opacity="0.28"/>
+
+  <circle cx="1162" cy="260" r="12.5" fill="#ffc24b"/>
+  <circle cx="1230" cy="260" r="12.5" fill="#ffc24b"/>
+  <circle cx="1166" cy="255" r="4" fill="#ffffff" opacity="0.92"/>
+  <circle cx="1234" cy="255" r="4" fill="#ffffff" opacity="0.92"/>
+  <line x1="1184" y1="295" x2="1208" y2="295" stroke="#ffc24b" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- approval badge prop -->
+  <g transform="translate(1298 150)">
+    <rect width="66" height="66" rx="20" fill="#2b2110" stroke="#ffc24b" stroke-width="4"/>
+    <path d="M 33 18 V 37" stroke="#ffc24b" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="33" cy="50" r="4.3" fill="#ffc24b"/>
+  </g>
+
+  <!-- speech bubble -->
+  <rect x="986" y="386" width="496" height="54" rx="16" fill="#ffc24b" fill-opacity="0.08" stroke="#ffc24b" stroke-opacity="0.28"/>
+  <text x="1010" y="420" fill="#ffe2a8" class="body" font-size="18" font-weight="600">The note is ready for your decision.</text>
+</svg>

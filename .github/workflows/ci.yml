@@ -1,0 +1,181 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install Python
+        run: uv python install ${{ matrix.python-version }}
+      - name: Sync
+        run: uv sync --frozen --python ${{ matrix.python-version }} --extra dev
+      - name: Format
+        run: uv run ruff format --check src tests
+      - name: Lint
+        run: uv run ruff check src tests
+      - name: Types
+        run: uv run mypy
+      - name: Tests
+        run: uv run pytest tests -q -m "not openjiuwen and not live and not browser"
+      - name: Docs links
+        run: uv run python scripts/check_docs_links.py
+      - name: Optional story denylist
+        env:
+          AVATAR_STORY_DENYLIST: ${{ vars.AVATAR_STORY_DENYLIST }}
+        run: uv run python scripts/check_hygiene.py
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.13
+      - run: uv sync --frozen --python 3.13 --extra dev
+      - name: Unit tests on Windows
+        run: uv run pytest tests/unit -q
+
+  openjiuwen-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.13
+      - name: Sync with the pinned openJiuwen extra
+        run: uv sync --frozen --python 3.13 --extra dev --extra openjiuwen
+      - name: Doctor (strict)
+        run: uv run avatar doctor --strict
+      - name: Real runtime + rails integration (scripted model, no key)
+        run: uv run pytest tests/integration/test_openjiuwen_adapter.py -q
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        working-directory: web
+        run: npm ci
+      - name: Typecheck
+        working-directory: web
+        run: npm run typecheck
+      - name: Unit tests + golden parity
+        working-directory: web
+        run: npm test
+      - name: Build committed assets
+        working-directory: web
+        run: npm run build
+      - name: Built assets are committed
+        run: git diff --ignore-cr-at-eol --exit-code -- src/avatar/static/dist
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv python install 3.13
+      - run: uv sync --frozen --python 3.13 --extra dev
+      - name: Install Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Browser E2E + axe
+        working-directory: web
+        run: npm run e2e
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: web/playwright-report
+          if-no-files-found: ignore
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv python install 3.13
+      - run: uv sync --frozen --python 3.13 --extra dev
+      - name: Dependency audit (Python, non-blocking)
+        continue-on-error: true
+        run: uv run pip-audit --skip-editable
+      - name: Bandit
+        run: uv run bandit -q -r src
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+      - name: Dependency audit (npm, including dev, non-blocking)
+        continue-on-error: true
+        working-directory: web
+        run: npm audit
+      - name: No secrets or local state tracked
+        run: |
+          if git ls-files | grep -E '(^|/)(\.env$|\.venv/|node_modules/|__pycache__/|.*\.jsonl$|logs/)|(^|/)\.avatar/'; then
+            echo "Tracked local state or secret file detected"; exit 1
+          fi
+
+  wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.13
+      - run: uv sync --frozen --python 3.13 --extra dev
+      - name: Build wheel
+        run: uv build --wheel
+      - name: Wheel contains UI, widget and schema
+        run: uv run python scripts/check_wheel.py dist/*.whl
+      - name: Clean install smoke
+        run: |
+          uv venv /tmp/avatar-clean --python 3.13
+          uv pip install --python /tmp/avatar-clean/bin/python dist/*.whl
+          /tmp/avatar-clean/bin/avatar version
+          /tmp/avatar-clean/bin/avatar doctor --no-openjiuwen --json --home /tmp/avatar-home | tee /tmp/avatar-doctor.json
+          /tmp/avatar-clean/bin/python -c "import json; d=json.load(open('/tmp/avatar-doctor.json')); assert d['ready'] and d['static_build']['present'], d"
+          /tmp/avatar-clean/bin/avatar demo --serve --exit-after --speed 0 --port 8799 --home /tmp/avatar-home
