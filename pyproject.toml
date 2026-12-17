@@ -61,10 +61,6 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/avatar"]
 
-[tool.hatch.build.targets.wheel.force-include]
-"src/avatar/static" = "avatar/static"
-"src/avatar/protocol/avatar-presence-v1.schema.json" = "avatar/protocol/avatar-presence-v1.schema.json"
-
 [tool.hatch.build.targets.sdist]
 include = ["src/avatar", "README.md", "LICENSE", "docs", "tests/fixtures"]
 
