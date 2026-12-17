@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-import importlib.util
 import json
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
+
+pytest.importorskip("openjiuwen", reason="openjiuwen extra is not installed")
 
 from avatar.adapters.openjiuwen.rail import AvatarConfirmRail, PresenceRecorder
 from avatar.adapters.openjiuwen.translator import (
@@ -24,11 +25,7 @@ from avatar.adapters.openjiuwen.translator import (
     intent_tool_started,
 )
 
-HAS_OPENJIUWEN = importlib.util.find_spec("openjiuwen") is not None
-pytestmark = [
-    pytest.mark.openjiuwen,
-    pytest.mark.skipif(not HAS_OPENJIUWEN, reason="openjiuwen extra is not installed"),
-]
+pytestmark = [pytest.mark.openjiuwen]
 
 from tests.integration.test_server import running_server  # noqa: E402
 

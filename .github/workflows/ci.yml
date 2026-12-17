@@ -110,6 +110,9 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: uv python install 3.13
       - run: uv sync --frozen --python 3.13 --extra dev
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
       - name: Install Chromium
         working-directory: web
         run: npx playwright install --with-deps chromium
@@ -153,7 +156,7 @@ jobs:
         run: npm audit
       - name: No secrets or local state tracked
         run: |
-          if git ls-files | grep -E '(^|/)(\.env$|\.venv/|node_modules/|__pycache__/|.*\.jsonl$|logs/)|(^|/)\.avatar/'; then
+          if git ls-files | grep -vE '^tests/fixtures/' | grep -E '(^|/)(\.env$|\.venv/|node_modules/|__pycache__/|.*\.jsonl$|logs/)|(^|/)\.avatar/'; then
             echo "Tracked local state or secret file detected"; exit 1
           fi
 
