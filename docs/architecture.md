@@ -71,10 +71,11 @@ Python and TypeScript are checked against the same golden fixtures.
   skin art, sets `data-state`, `data-skin`, `data-mouth`, `data-calm` and `data-stale`, and replays
   one-shot reaction classes only for live deltas or replay steps. Calm mode / `prefers-reduced-motion`
   disable all animation and transitions; stale data pauses loops.
-- **Stage** follows the newest run automatically until the user selects an archived run. It shows a
-  dark "presence canvas", state/speech/detail, explicit next-step guidance for waiting/failure, a
-  compact state path, steps, run context, secondary details and a state trail. Freshness is derived
-  from the SSE connection and last message time (stale after 20 s without an update).
+- **Stage** follows the newest run automatically until the user selects an archived run. It uses a
+  light technical console around a dark "presence viewport": state/speech/detail, explicit next-step
+  guidance for waiting/failure, a compact state path, runtime steps, run context, secondary details
+  and a state trail. Freshness is derived from the SSE connection and last message time (stale after
+  20 s without an update).
 - **Corner widget** is always present, collapses to a character + state + dot, expands to a read-only
   panel, closes with Escape, and restores focus.
 - **History/replay** lists runs and replays stored messages from the initial snapshot. Playback,

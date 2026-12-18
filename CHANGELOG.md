@@ -9,11 +9,11 @@ First public release of Avatar, the presence layer for openJiuwen agents.
 - **Avatar Presence Protocol v1**: versioned JSON Schema, strict parser/codec, limits, idempotent
   sequencing, HTTP ingest, SSE and WebSocket reads, replay/resume semantics and shared golden
   fixtures with Python/TypeScript reducer parity.
-- **Local web app** ("presence studio"): Stage with cinematic presence canvas, state text, speech
-  bubble, next-step guidance, steps, run context, details and state trail; always-available corner
-  widget; History with exact replay (segments, scrubber, step, play/pause, speed); Embed page;
-  settings.
-- **Expressive model**: 9 states, 6 moods, 5 one-shot reactions, speech `replace`/`append`/`final`,
+- **Local web app** ("runtime presence console"): light field-instrument shell around a dark
+  presence viewport — Stage with state text, speech bubble, next-step guidance, runtime steps, run
+  context, details and state trail; always-available corner widget; History with exact replay
+  (segments, scrubber, step, play/pause, speed); Embed page; settings.
+- **Presence model**: 9 states, 6 moods, 5 one-shot reactions, speech `replace`/`append`/`final`,
   9 chip kinds/statuses, freshness/staleness, provenance badges.
 - **Skins**: original **Orbit** (default) and attributed **Mira** (openJiuwen Works mascot) as static
   SVG + CSS 2D poses; props per state; reactions; `prefers-reduced-motion` and calm mode.

@@ -1,12 +1,13 @@
 <div align="center">
-  <img src="docs/assets/banner.svg" alt="Avatar — a face for every openJiuwen agent. A dark presence canvas shows Orbit waiting for approval with a speech bubble." width="100%" />
+  <img src="docs/assets/banner.svg" alt="Avatar — runtime presence for openJiuwen agents. A light technical console beside a dark presence viewport showing Orbit waiting for approval." width="100%" />
 </div>
 
 # Avatar
 
-**The presence layer for openJiuwen agents.** Avatar turns real agent runtime state into an
-expressive, readable face — on a live stage, in a corner widget, and in an exact replay — and gives
-any agent surface a small versioned protocol and drop-in component to show the same.
+**Runtime presence for openJiuwen agents.** Avatar turns real runtime state into an at-a-glance
+operations console: what the agent last reported, when a person is needed, and exactly how the run
+reached its current state. A small versioned protocol and drop-in component let any agent surface
+show the same presence.
 
 <p align="center">
   <a href="https://github.com/michaelatamuk/avatar/actions/workflows/ci.yml"><img alt="ci" src="https://github.com/michaelatamuk/avatar/actions/workflows/ci.yml/badge.svg"></a>
@@ -24,7 +25,7 @@ any agent surface a small versioned protocol and drop-in component to show the s
 ## One screen, the whole state
 
 <div align="center">
-  <img src="docs/assets/screens/stage-waiting-orbit.png" alt="Avatar Stage: Orbit, a porcelain robot with an amber face, waits for approval beside a speech bubble, live step chips, run context and state trail. A corner widget sits at the bottom right." width="100%" />
+  <img src="docs/assets/screens/stage-waiting-orbit.png" alt="Avatar Stage: a light blueprint-style runtime presence console with a dark viewport where Orbit waits for approval, beside runtime steps, run context, state trail and a corner widget." width="100%" />
 </div>
 
 <p align="center"><sub><strong>Stage — waiting for approval.</strong> Real capture of the built app and committed fixtures; the fixture run is deterministic and needs no model or key.</sub></p>
@@ -32,7 +33,8 @@ any agent surface a small versioned protocol and drop-in component to show the s
 Avatar is a **presence layer**, not an agent framework and not an approval console:
 
 - It **shows** `idle`, `thinking`, `working`, `waiting_for_approval`, `waiting_for_input`, `speaking`,
-  `done`, `failed` and `cancelled` with a face, state text, speech bubble, detail line and live chips.
+  `done`, `failed` and `cancelled` with a status character, state text, speech bubble, detail line,
+  runtime step chips and a state trail.
 - It **never approves, answers, executes tools or changes a run**. Waiting states name where the
   human decision is made — the agent's own interface.
 - It **contains no model**. The observed openJiuwen agent decides; Avatar maps and renders what the
@@ -179,9 +181,9 @@ It never answers, approves or writes to JiuwenSwarm. Details:
 - **5 reactions** (`nod`, `wave`, `shrug`, `cheer`, `concern`) are one-shot cues. Adapters emit only
   `nod` after a successful tool and `wave` on completion; they never attach emotion to waiting,
   rejection, failure or cancellation.
-- **Freshness is part of the face.** If a live run sends nothing for 20 s, the UI says
+- **Freshness is part of the contract.** If a live run sends nothing for 20 s, the UI says
   "No update for 20s — last state: …" and pauses looping animation. A lost stream says
-  "Connection lost — reconnecting". A closed run says "Run complete". No stale happy face.
+  "Connection lost — reconnecting". A closed run says "Run complete". A stale run never looks live.
 - **Provenance is always labelled.** Run-id prefixes (`fixture-`, `openjiuwen-scripted-`,
   `openjiuwen-scripted-auto-`, `openjiuwen-live-`, `swarm-`) become visible badges; local producers
   are labelled `Local producer`.
@@ -208,9 +210,9 @@ Avatar is one local Python process around a deterministic kernel:
   `<avatar-presence>` web component.
 - **Adapters** (`src/avatar/adapters`): openJiuwen translator + rails + recorder + driver; JiuwenSwarm
   read-only session-log translator + poller.
-- **Frontend** (`web/`): vanilla TypeScript + Vite, no UI framework, committed build. The dark
-  "presence studio" shell has Stage, History/replay, Embed, corner widget and settings; static SVG
-  skins are posed with CSS 2D.
+- **Frontend** (`web/`): vanilla TypeScript + Vite, no UI framework, committed build. The light
+  "field instrument" console has a dark presence viewport, Stage, History/replay, Embed, corner
+  widget and settings; static SVG skins are posed with CSS 2D.
 
 See [docs/architecture.md](docs/architecture.md) for layer rules, data flow and adapter details.
 

@@ -75,7 +75,7 @@ const STATE_EXPLANATION: Record<PresenceState, string> = {
 };
 
 const LOGO_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="14" fill="#0f1420"/><rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.14"/><circle cx="24" cy="25" r="13" fill="#c9f56b" fill-opacity="0.1"/><path d="M11 25 Q24 11 37 25 Q24 39 11 25 Z" fill="none" stroke="#c9f56b" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="25" r="4.6" fill="#c9f56b"/><circle cx="24" cy="25" r="1.9" fill="#0f1420"/><circle cx="38" cy="11" r="3.4" fill="#ff8a65"/></svg>';
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="5" fill="#141414"/><path d="M8 24 H14 M34 24 H40 M24 8 V14 M24 34 V40" stroke="#e4522b" stroke-width="2.5" stroke-linecap="square"/><rect x="13" y="13" width="22" height="22" rx="2" fill="none" stroke="#f4efe4" stroke-width="2"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#e4522b" stroke-width="2.5"/><rect x="22" y="22" width="4" height="4" fill="#e4522b"/></svg>';
 
 type ViewName = "stage" | "history" | "embed";
 
@@ -349,7 +349,7 @@ export class AvatarApp {
     const brand = h("a", { class: "brand", href: "/", "data-nav": "stage" });
     const logo = h("span", { class: "brand-mark" });
     logo.append(parseStaticSvg(LOGO_SVG));
-    brand.append(logo, h("span", { class: "brand-name" }, "Avatar"), h("span", { class: "brand-tag" }, "presence studio"));
+    brand.append(logo, h("span", { class: "brand-name" }, "Avatar"), h("span", { class: "brand-tag" }, "runtime presence"));
     brand.addEventListener("click", (event) => this.onNavClick(event, "stage"));
 
     const nav = h("nav", { class: "main-nav", "aria-label": "Primary" });
@@ -415,8 +415,8 @@ export class AvatarApp {
     const section = h("section", { class: "view view-stage", id: "view-stage", "aria-labelledby": "stage-heading" });
     const head = h("div", { class: "page-head" });
     head.append(
-      h("div", {}, h("p", { class: "eyebrow" }, "Workspace / Stage"), h("h1", { id: "stage-heading" }, "Stage"),
-        h("p", { class: "lede" }, "What the agent last reported, and how long ago. Decisions stay in the agent's own interface.")),
+      h("div", {}, h("p", { class: "eyebrow" }, "openJiuwen / runtime presence"), h("h1", { id: "stage-heading" }, "Stage"),
+        h("p", { class: "lede" }, "What the agent last reported, when it needs a person, and where that decision is made. Avatar observes; it never approves or executes.")),
     );
     const meta = h("div", { class: "run-meta" });
     this.stageProvenance = h("span", { class: "badge badge-provenance" });
@@ -466,13 +466,13 @@ export class AvatarApp {
     );
 
     const stepsPanel = h("div", { class: "panel" });
-    stepsPanel.append(h("div", { class: "panel-heading" }, h("h2", {}, "Steps"), h("span", { class: "hint" }, "signal · chips")));
+    stepsPanel.append(h("div", { class: "panel-heading" }, h("h2", {}, "Runtime steps"), h("span", { class: "hint" }, "tool & step events")));
     this.stageChips = h("ul", { class: "chip-list", id: "stage-chips" });
     this.stageStepsEmpty = h("p", { class: "muted" }, "No tool or step yet.");
     stepsPanel.append(this.stageChips, this.stageStepsEmpty);
 
     const runPanel = h("div", { class: "panel" });
-    runPanel.append(h("div", { class: "panel-heading" }, h("h2", {}, "Run context"), h("span", { class: "hint" }, "freshness · provenance")));
+    runPanel.append(h("div", { class: "panel-heading" }, h("h2", {}, "Run context"), h("span", { class: "hint" }, "source · freshness")));
     this.stageMeta = h("dl", { class: "run-facts" });
     runPanel.append(this.stageMeta);
 
@@ -600,8 +600,8 @@ export class AvatarApp {
     const section = h("section", { class: "view view-history", id: "view-history", "aria-labelledby": "history-heading", hidden: true });
     const head = h("div", { class: "page-head" });
     head.append(
-      h("div", {}, h("p", { class: "eyebrow" }, "Workspace / History"), h("h1", { id: "history-heading" }, "History"),
-        h("p", { class: "lede" }, "Replay stored protocol messages exactly. This view is historical: no live stream and no voice.")),
+      h("div", {}, h("p", { class: "eyebrow" }, "Timeline / exact replay"), h("h1", { id: "history-heading" }, "History"),
+        h("p", { class: "lede" }, "Replay archived runtime presence, message by message. Replay is historical: no live stream and no voice.")),
     );
     section.append(head);
     const layout = h("div", { class: "history-layout" });
@@ -680,8 +680,8 @@ export class AvatarApp {
     const section = h("section", { class: "view view-embed", id: "view-embed", "aria-labelledby": "embed-heading", hidden: true });
     const head = h("div", { class: "page-head" });
     head.append(
-      h("div", {}, h("p", { class: "eyebrow" }, "Workspace / Embed"), h("h1", { id: "embed-heading" }, "Embed"),
-        h("p", { class: "lede" }, "<avatar-presence> is a framework-agnostic web component. It reads one run over SSE in an isolated Shadow DOM.")),
+      h("div", {}, h("p", { class: "eyebrow" }, "Embed / read-only status"), h("h1", { id: "embed-heading" }, "Embed"),
+        h("p", { class: "lede" }, "<avatar-presence> is a read-only runtime-status component for any page you control. It reads one run over SSE in an isolated Shadow DOM.")),
     );
     section.append(head);
     const layout = h("div", { class: "embed-layout" });
