@@ -1,8 +1,8 @@
 /* Skins: static SVG art + CSS 2D poses. All motion is disabled by calm mode, reduced motion, or stale data. */
 
 .presence-face {
-  --accent: #f4efe4;
-  --accent-ink: #cfc9bc;
+  --accent: #eaf2ff;
+  --accent-ink: #b5c4d6;
   color: var(--accent);
   position: relative;
   width: 100%;
@@ -48,7 +48,7 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background:
-    radial-gradient(circle at 36% 30%, #fff8ea 0%, #f4dcc8 40%, #e4522b 66%, rgba(228, 82, 43, 0) 72%);
+    radial-gradient(circle at 36% 30%, #f5fbff 0%, #b9d4f2 40%, #1f4bff 66%, rgba(31, 75, 255, 0) 72%);
   opacity: 0.94;
   pointer-events: none;
 }
@@ -61,15 +61,15 @@
   stroke: var(--accent);
 }
 
-.presence-face[data-state="idle"] { --accent: #f4efe4; --accent-ink: #cfc9bc; }
-.presence-face[data-state="thinking"] { --accent: #aab6ff; --accent-ink: #7f8ee6; }
-.presence-face[data-state="working"] { --accent: #72d3d8; --accent-ink: #3fa9b0; }
-.presence-face[data-state="waiting_for_approval"] { --accent: #f2b24b; --accent-ink: #cf8c24; }
-.presence-face[data-state="waiting_for_input"] { --accent: #86bbf5; --accent-ink: #5b96d8; }
-.presence-face[data-state="speaking"] { --accent: #ff906f; --accent-ink: #e46a46; }
-.presence-face[data-state="done"] { --accent: #82d6a4; --accent-ink: #4fb77a; }
-.presence-face[data-state="failed"] { --accent: #ff9188; --accent-ink: #e2645a; }
-.presence-face[data-state="cancelled"] { --accent: #c4beb1; --accent-ink: #9b9488; }
+.presence-face[data-state="idle"] { --accent: #eaf2ff; --accent-ink: #b5c4d6; }
+.presence-face[data-state="thinking"] { --accent: #a9b8ff; --accent-ink: #7c8ee8; }
+.presence-face[data-state="working"] { --accent: #59d8f2; --accent-ink: #26a9c4; }
+.presence-face[data-state="waiting_for_approval"] { --accent: #ffd43b; --accent-ink: #d9a916; }
+.presence-face[data-state="waiting_for_input"] { --accent: #7fb2ff; --accent-ink: #4f8be0; }
+.presence-face[data-state="speaking"] { --accent: #6f8cff; --accent-ink: #4b6cf0; }
+.presence-face[data-state="done"] { --accent: #58e0a8; --accent-ink: #2fbf88; }
+.presence-face[data-state="failed"] { --accent: #ff7a8a; --accent-ink: #e05364; }
+.presence-face[data-state="cancelled"] { --accent: #a9b6c8; --accent-ink: #8494aa; }
 
 .presence-face .figure-inner,
 .presence-face .orbit-rotor,

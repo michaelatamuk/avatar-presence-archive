@@ -53,8 +53,8 @@ const ORBIT_SVG = `
       <path class="accent-stroke" d="M232 164 L200 171" stroke-width="4.5" stroke-linecap="round"/>
     </g>
 
-    <ellipse class="cheek" cx="124" cy="214" rx="11" ry="5.5" fill="#FF8A65" opacity="0.6"/>
-    <ellipse class="cheek" cx="236" cy="214" rx="11" ry="5.5" fill="#FF8A65" opacity="0.6"/>
+    <ellipse class="cheek" cx="124" cy="214" rx="11" ry="5.5" fill="#8FB0FF" opacity="0.65"/>
+    <ellipse class="cheek" cx="236" cy="214" rx="11" ry="5.5" fill="#8FB0FF" opacity="0.65"/>
 
     <path class="mouth mouth-smile accent-stroke" d="M166 214 Q180 228 194 214" fill="none" stroke-width="5.5" stroke-linecap="round"/>
     <line class="mouth mouth-flat accent-stroke" x1="168" y1="219" x2="192" y2="219" stroke-width="5.5" stroke-linecap="round"/>
@@ -65,34 +65,34 @@ const ORBIT_SVG = `
     <circle cx="296" cy="104" r="5" fill="currentColor"/><circle cx="314" cy="88" r="7" fill="currentColor"/><circle cx="338" cy="68" r="9" fill="currentColor"/>
   </g>
   <g class="prop prop-work">
-    <circle cx="310" cy="90" r="27" fill="#0D1119" stroke="#5EE6B0" stroke-width="4"/>
-    <path d="M298 90 H322 M310 78 V102" stroke="#5EE6B0" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="310" cy="90" r="27" fill="#07152B" stroke="#58E0A8" stroke-width="4"/>
+    <path d="M298 90 H322 M310 78 V102" stroke="#58E0A8" stroke-width="6" stroke-linecap="round"/>
   </g>
   <g class="prop prop-approval">
-    <rect x="276" y="58" width="70" height="70" rx="22" fill="#2B2110" stroke="#FFC24B" stroke-width="4"/>
-    <path d="M311 76 V96" stroke="#FFC24B" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="311" cy="110" r="4.5" fill="#FFC24B"/>
+    <rect x="276" y="58" width="70" height="70" rx="22" fill="#2b2612" stroke="#FFD43B" stroke-width="4"/>
+    <path d="M311 76 V96" stroke="#FFD43B" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="311" cy="110" r="4.5" fill="#FFD43B"/>
   </g>
   <g class="prop prop-input">
-    <circle cx="312" cy="92" r="34" fill="#0E2233" stroke="#7CC7FF" stroke-width="4"/>
-    <path d="M299 82 Q301 68 314 69 Q329 70 327 84 Q325 93 315 96 V101" fill="none" stroke="#7CC7FF" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="315" cy="112" r="4.2" fill="#7CC7FF"/>
+    <circle cx="312" cy="92" r="34" fill="#0b2138" stroke="#7FB2FF" stroke-width="4"/>
+    <path d="M299 82 Q301 68 314 69 Q329 70 327 84 Q325 93 315 96 V101" fill="none" stroke="#7FB2FF" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="315" cy="112" r="4.2" fill="#7FB2FF"/>
   </g>
   <g class="prop prop-done">
-    <circle cx="312" cy="92" r="32" fill="#0D261F" stroke="#5EE6B0" stroke-width="4"/>
-    <path d="M296 92 L308 104 L330 80" fill="none" stroke="#5EE6B0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="312" cy="92" r="32" fill="#07271f" stroke="#58E0A8" stroke-width="4"/>
+    <path d="M296 92 L308 104 L330 80" fill="none" stroke="#58E0A8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g class="prop prop-failed">
-    <circle cx="312" cy="92" r="32" fill="#2B1414" stroke="#FF7A7A" stroke-width="4"/>
-    <path d="M312 75 V96" stroke="#FF7A7A" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="312" cy="109" r="4.5" fill="#FF7A7A"/>
+    <circle cx="312" cy="92" r="32" fill="#2b1118" stroke="#FF7A8A" stroke-width="4"/>
+    <path d="M312 75 V96" stroke="#FF7A8A" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="312" cy="109" r="4.5" fill="#FF7A8A"/>
   </g>
   <g class="prop prop-cancel">
-    <circle cx="312" cy="92" r="32" fill="#1B1F2A" stroke="#8E97A8" stroke-width="4"/>
-    <path d="M298 92 H326" stroke="#8E97A8" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="312" cy="92" r="32" fill="#101c2e" stroke="#A9B6C8" stroke-width="4"/>
+    <path d="M298 92 H326" stroke="#A9B6C8" stroke-width="8" stroke-linecap="round"/>
   </g>
-  <path class="sparkle sparkle-one" d="M310 54 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#FFC24B"/>
-  <path class="sparkle sparkle-two" d="M338 132 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#5EE6B0" opacity="0.8"/>
+  <path class="sparkle sparkle-one" d="M310 54 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#FFD43B"/>
+  <path class="sparkle sparkle-two" d="M338 132 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#58E0A8" opacity="0.8"/>
 </svg>
 `;
 

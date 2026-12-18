@@ -1,6 +1,6 @@
 :host {
   all: initial;
-  color: #141414;
+  color: #0a1b33;
   font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   line-height: 1.45;
@@ -19,21 +19,21 @@
 }
 
 .ap-widget {
-  --ap-paper: #f7f4ee;
-  --ap-paper-3: #fffdf8;
-  --ap-ink: #141414;
-  --ap-soft: #2e2d2a;
-  --ap-muted: #6c6a63;
-  --ap-line: #cfc9bc;
-  --ap-line-strong: #a9a294;
-  --ap-signal: #e4522b;
-  --ap-signal-dark: #bf3f1c;
-  --ap-teal: #0d6e79;
-  --ap-amber: #b86e00;
-  --ap-green: #2c7a4b;
-  --ap-red: #b3261e;
-  --ap-blue: #2563a6;
-  --ap-indigo: #4e5da8;
+  --ap-paper: #f4f7fb;
+  --ap-paper-3: #ffffff;
+  --ap-ink: #0a1b33;
+  --ap-soft: #1f3654;
+  --ap-muted: #52657d;
+  --ap-line: #c3d0df;
+  --ap-line-strong: #8fa4bd;
+  --ap-signal: #1f4bff;
+  --ap-signal-dark: #1436c9;
+  --ap-teal: #006c8a;
+  --ap-amber: #8a5a00;
+  --ap-green: #0d7a53;
+  --ap-red: #c0263a;
+  --ap-blue: #1c4fd8;
+  --ap-indigo: #3346b8;
   position: relative;
   display: inline-block;
   text-align: left;
@@ -46,7 +46,7 @@
   aspect-ratio: 1 / 1;
   flex: none;
   border-radius: 3px;
-  background: #15171a;
+  background: #07152b;
 }
 
 .ap-corner {
@@ -106,16 +106,16 @@
 .ap-dot {
   width: 8px;
   height: 8px;
-  background: #8e897e;
+  background: #7c8da3;
   flex: none;
   margin-right: 3px;
 }
 
 .ap-dot[data-mode="live"] { background: var(--ap-teal); }
 .ap-dot[data-mode="warn"] { background: var(--ap-amber); }
-.ap-dot[data-mode="closed"] { background: #5b6068; }
+.ap-dot[data-mode="closed"] { background: #4f6178; }
 .ap-dot[data-mode="archived"],
-.ap-dot[data-mode="muted"] { background: #8e897e; }
+.ap-dot[data-mode="muted"] { background: #7c8da3; }
 
 .ap-panel {
   position: absolute;
@@ -157,7 +157,7 @@
 .ap-state[data-state="speaking"] { color: var(--ap-signal-dark); }
 .ap-state[data-state="done"] { color: var(--ap-green); }
 .ap-state[data-state="failed"] { color: var(--ap-red); }
-.ap-state[data-state="cancelled"] { color: #5b6068; }
+.ap-state[data-state="cancelled"] { color: #4f6178; }
 
 .ap-close {
   border: 1px solid var(--ap-ink);
@@ -185,7 +185,7 @@
   margin: 10px 0 0;
   padding: 10px 12px;
   border-radius: 3px;
-  background: #f1ede4;
+  background: #eef3f9;
   border: 1px solid var(--ap-line);
   border-left: 3px solid var(--ap-signal);
   color: var(--ap-ink);
@@ -296,7 +296,7 @@
 .ap-chip[data-status="waiting"] .ap-chip-status { color: var(--ap-amber); }
 .ap-chip[data-status="running"] .ap-chip-status { color: var(--ap-teal); }
 .ap-chip[data-status="pending"] .ap-chip-status { color: var(--ap-indigo); }
-.ap-chip[data-status="skipped"] .ap-chip-status { color: #5b6068; }
+.ap-chip[data-status="skipped"] .ap-chip-status { color: #4f6178; }
 
 .ap-note {
   margin: 11px 0 0;
@@ -319,14 +319,14 @@
   border: 1px solid var(--ap-ink);
   color: var(--ap-ink);
   background: var(--ap-paper-3);
-  box-shadow: 4px 4px 0 rgba(20, 20, 20, 0.5);
+  box-shadow: 4px 4px 0 rgba(10, 27, 51, 0.5);
 }
 
 .ap-stage-figure {
   width: 100%;
   max-width: 232px;
   justify-self: center;
-  background: #15171a;
+  background: #07152b;
   border-radius: 4px;
   padding: 6px;
 }
@@ -351,13 +351,13 @@
   border: 1px solid var(--ap-ink);
   background: var(--ap-paper-3);
   color: var(--ap-ink);
-  box-shadow: 4px 4px 0 rgba(20, 20, 20, 0.5);
+  box-shadow: 4px 4px 0 rgba(10, 27, 51, 0.5);
 }
 
 .ap-inline .ap-face {
   max-width: 170px;
   margin: 0 auto 8px;
-  background: #15171a;
+  background: #07152b;
   padding: 4px;
   border-radius: 3px;
 }

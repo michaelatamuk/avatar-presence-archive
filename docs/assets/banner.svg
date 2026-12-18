@@ -3,7 +3,7 @@
   <desc id="banner-desc">Light technical field-instrument banner: Avatar wordmark, the message Know what the agent is doing. See when it needs you, and a dark presence viewport showing Orbit waiting for approval.</desc>
   <defs>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#141414" stroke-opacity="0.065" stroke-width="1"/>
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#0a1b33" stroke-opacity="0.065" stroke-width="1"/>
     </pattern>
     <pattern id="vgrid" width="34" height="34" patternUnits="userSpaceOnUse">
       <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
@@ -15,57 +15,57 @@
     </style>
   </defs>
 
-  <rect width="1600" height="520" fill="#ece8df"/>
+  <rect width="1600" height="520" fill="#e3ebf5"/>
   <rect width="1600" height="520" fill="url(#grid)"/>
-  <line x1="0" y1="1" x2="1600" y2="1" stroke="#141414" stroke-width="2"/>
-  <line x1="0" y1="519" x2="1600" y2="519" stroke="#141414" stroke-width="2"/>
+  <line x1="0" y1="1" x2="1600" y2="1" stroke="#0a1b33" stroke-width="2"/>
+  <line x1="0" y1="519" x2="1600" y2="519" stroke="#0a1b33" stroke-width="2"/>
 
   <!-- Brand -->
   <g transform="translate(72 52)">
-    <rect width="48" height="48" rx="5" fill="#141414"/>
-    <path d="M 8 24 H 14 M 34 24 H 40 M 24 8 V 14 M 24 34 V 40" stroke="#e4522b" stroke-width="2.5"/>
-    <rect x="13" y="13" width="22" height="22" rx="2" fill="none" stroke="#f4efe4" stroke-width="2"/>
-    <circle cx="24" cy="24" r="5.5" fill="none" stroke="#e4522b" stroke-width="2.5"/>
-    <rect x="22" y="22" width="4" height="4" fill="#e4522b"/>
+    <rect width="48" height="48" rx="5" fill="#0a1b33"/>
+    <path d="M 8 24 H 14 M 34 24 H 40 M 24 8 V 14 M 24 34 V 40" stroke="#1f4bff" stroke-width="2.5"/>
+    <rect x="13" y="13" width="22" height="22" rx="2" fill="none" stroke="#f2f6fb" stroke-width="2"/>
+    <circle cx="24" cy="24" r="5.5" fill="none" stroke="#1f4bff" stroke-width="2.5"/>
+    <rect x="22" y="22" width="4" height="4" fill="#1f4bff"/>
   </g>
-  <text x="136" y="84" fill="#141414" class="sans" font-size="27" font-weight="700" letter-spacing="3.2">AVATAR</text>
-  <rect x="300" y="58" width="170" height="30" rx="3" fill="#fbe7e0" stroke="#e6b6a7"/>
-  <text x="385" y="78" fill="#96300f" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.8" text-anchor="middle">RUNTIME PRESENCE</text>
+  <text x="136" y="84" fill="#0a1b33" class="sans" font-size="27" font-weight="700" letter-spacing="3.2">AVATAR</text>
+  <rect x="300" y="58" width="170" height="30" rx="3" fill="#e3e9ff" stroke="#b8c6ff"/>
+  <text x="385" y="78" fill="#1436c9" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.8" text-anchor="middle">RUNTIME PRESENCE</text>
 
   <!-- Headline -->
-  <text x="70" y="212" fill="#141414" class="sans" font-size="68" font-weight="700" letter-spacing="-0.8">Know what the agent is doing.</text>
-  <text x="70" y="288" fill="#141414" class="sans" font-size="68" font-weight="700" letter-spacing="-0.8">See <tspan fill="#c4441f">when it needs you.</tspan></text>
-  <text x="73" y="344" fill="#4f4d47" class="body" font-size="20">Runtime presence for openJiuwen agents: real rails, approval waits, exact replay,</text>
-  <text x="73" y="374" fill="#4f4d47" class="body" font-size="20">and a small versioned protocol any surface can embed.</text>
+  <text x="70" y="212" fill="#0a1b33" class="sans" font-size="68" font-weight="700" letter-spacing="-0.8">Know what the agent is doing.</text>
+  <text x="70" y="288" fill="#0a1b33" class="sans" font-size="68" font-weight="700" letter-spacing="-0.8">See <tspan fill="#1436c9">when it needs you.</tspan></text>
+  <text x="73" y="344" fill="#3f5370" class="body" font-size="20">Runtime presence for openJiuwen agents: real rails, approval waits, exact replay,</text>
+  <text x="73" y="374" fill="#3f5370" class="body" font-size="20">and a small versioned protocol any surface can embed.</text>
 
   <!-- Three pillars -->
   <g>
-    <rect x="72" y="418" width="270" height="58" rx="4" fill="#f7f4ee" stroke="#141414"/>
-    <rect x="72" y="418" width="6" height="58" fill="#0b5f68"/>
-    <text x="92" y="442" fill="#0b5f68" class="mono" font-size="11" font-weight="700" letter-spacing="1.4">01 · OBSERVE</text>
-    <text x="92" y="461" fill="#2e2d2a" class="body" font-size="13">Real runtime state. Freshness always shown.</text>
+    <rect x="72" y="418" width="270" height="58" rx="4" fill="#f4f7fb" stroke="#0a1b33"/>
+    <rect x="72" y="418" width="6" height="58" fill="#006c8a"/>
+    <text x="92" y="442" fill="#006c8a" class="mono" font-size="11" font-weight="700" letter-spacing="1.4">01 · OBSERVE</text>
+    <text x="92" y="461" fill="#1f3654" class="body" font-size="13">Real runtime state. Freshness always shown.</text>
 
-    <rect x="358" y="418" width="270" height="58" rx="4" fill="#f7f4ee" stroke="#141414"/>
-    <rect x="358" y="418" width="6" height="58" fill="#8d5400"/>
-    <text x="378" y="442" fill="#8d5400" class="mono" font-size="11" font-weight="700" letter-spacing="1.4">02 · INTERVENE</text>
-    <text x="378" y="461" fill="#2e2d2a" class="body" font-size="13">Human waits are explicit. Decisions stay in the console.</text>
+    <rect x="358" y="418" width="270" height="58" rx="4" fill="#f4f7fb" stroke="#0a1b33"/>
+    <rect x="358" y="418" width="6" height="58" fill="#8a5a00"/>
+    <text x="378" y="442" fill="#8a5a00" class="mono" font-size="11" font-weight="700" letter-spacing="1.4">02 · INTERVENE</text>
+    <text x="378" y="461" fill="#1f3654" class="body" font-size="13">Human waits are explicit. Decisions stay in the console.</text>
   </g>
 
   <!-- Presence viewport -->
   <g>
-    <rect x="930" y="56" width="598" height="410" rx="6" fill="#141414"/>
+    <rect x="930" y="56" width="598" height="410" rx="6" fill="#0a1b33"/>
   </g>
-  <rect x="932" y="58" width="594" height="406" rx="5" fill="#15171a"/>
+  <rect x="932" y="58" width="594" height="406" rx="5" fill="#07152b"/>
   <rect x="932" y="58" width="594" height="406" rx="5" fill="url(#vgrid)"/>
-  <text x="958" y="90" fill="#a5a094" class="mono" font-size="10" font-weight="700" letter-spacing="1.8">PRESENCE VIEWPORT / 01</text>
-  <rect x="1392" y="73" width="112" height="24" rx="2" fill="#f2b24b" fill-opacity="0.16" stroke="#f2b24b" stroke-opacity="0.55"/>
-  <text x="1448" y="89" fill="#f2b24b" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.1" text-anchor="middle">WAITING · LIVE</text>
+  <text x="958" y="90" fill="#8fa4bd" class="mono" font-size="10" font-weight="700" letter-spacing="1.8">PRESENCE VIEWPORT / 01</text>
+  <rect x="1392" y="73" width="112" height="24" rx="2" fill="#ffd43b" fill-opacity="0.16" stroke="#ffd43b" stroke-opacity="0.55"/>
+  <text x="1448" y="89" fill="#ffd43b" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.1" text-anchor="middle">WAITING · LIVE</text>
 
   <!-- Orbit waiting -->
-  <circle cx="1100" cy="250" r="150" fill="#f2b24b" fill-opacity="0.1"/>
-  <circle cx="1100" cy="250" r="126" fill="none" stroke="#f2b24b" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="2 11"/>
-  <circle cx="1100" cy="124" r="6" fill="#f2b24b"/>
-  <circle cx="1214" cy="300" r="3.5" fill="#f2b24b" fill-opacity="0.6"/>
+  <circle cx="1100" cy="250" r="150" fill="#ffd43b" fill-opacity="0.1"/>
+  <circle cx="1100" cy="250" r="126" fill="none" stroke="#ffd43b" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="2 11"/>
+  <circle cx="1100" cy="124" r="6" fill="#ffd43b"/>
+  <circle cx="1214" cy="300" r="3.5" fill="#ffd43b" fill-opacity="0.6"/>
   <ellipse cx="1100" cy="376" rx="88" ry="11" fill="#000000" opacity="0.45"/>
 
   <path d="M 1008 316 C 982 320 970 342 982 364" fill="none" stroke="#272c3b" stroke-width="16" stroke-linecap="round"/>
@@ -74,7 +74,7 @@
   <circle cx="1216" cy="366" r="11" fill="#272c3b"/>
 
   <line x1="1100" y1="182" x2="1100" y2="148" stroke="#6e7689" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="1100" cy="136" r="12" fill="#f2b24b"/>
+  <circle cx="1100" cy="136" r="12" fill="#ffd43b"/>
   <circle cx="1096" cy="132" r="3.4" fill="#ffffff" opacity="0.8"/>
 
   <path d="M 1100 176 C 1162 176 1206 218 1206 278 C 1206 340 1162 382 1100 382 C 1038 382 994 340 994 278 C 994 218 1038 176 1100 176 Z" fill="#eee8da"/>
@@ -82,34 +82,34 @@
   <path d="M 1024 250 C 1034 216 1062 196 1096 192" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
   <rect x="1020" y="214" width="160" height="112" rx="50" fill="#0b0e15"/>
   <rect x="1020" y="214" width="160" height="112" rx="50" fill="none" stroke="#3a4256" stroke-width="3"/>
-  <circle cx="1066" cy="268" r="12" fill="#f2b24b"/>
-  <circle cx="1134" cy="268" r="12" fill="#f2b24b"/>
+  <circle cx="1066" cy="268" r="12" fill="#ffd43b"/>
+  <circle cx="1134" cy="268" r="12" fill="#ffd43b"/>
   <circle cx="1070" cy="263" r="4" fill="#ffffff" opacity="0.92"/>
   <circle cx="1138" cy="263" r="4" fill="#ffffff" opacity="0.92"/>
-  <line x1="1088" y1="300" x2="1112" y2="300" stroke="#f2b24b" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="1088" y1="300" x2="1112" y2="300" stroke="#ffd43b" stroke-width="5.5" stroke-linecap="round"/>
   <g transform="translate(1192 158)">
-    <rect width="62" height="62" rx="4" fill="#2a2114" stroke="#f2b24b" stroke-width="4"/>
-    <path d="M 31 17 V 35" stroke="#f2b24b" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="31" cy="46" r="4" fill="#f2b24b"/>
+    <rect width="62" height="62" rx="4" fill="#2a2114" stroke="#ffd43b" stroke-width="4"/>
+    <path d="M 31 17 V 35" stroke="#ffd43b" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="31" cy="46" r="4" fill="#ffd43b"/>
   </g>
 
   <!-- Side readout -->
-  <text x="1276" y="186" fill="#72d3d8" class="mono" font-size="10" font-weight="700" letter-spacing="1.6">STATE</text>
-  <text x="1276" y="216" fill="#f4efe4" class="sans" font-size="26" font-weight="700">Waiting for</text>
-  <text x="1276" y="246" fill="#f2b24b" class="sans" font-size="26" font-weight="700">approval</text>
+  <text x="1276" y="186" fill="#59d8f2" class="mono" font-size="10" font-weight="700" letter-spacing="1.6">STATE</text>
+  <text x="1276" y="216" fill="#f2f6fb" class="sans" font-size="26" font-weight="700">Waiting for</text>
+  <text x="1276" y="246" fill="#ffd43b" class="sans" font-size="26" font-weight="700">approval</text>
   <line x1="1276" y1="268" x2="1492" y2="268" stroke="#ffffff" stroke-opacity="0.18"/>
-  <text x="1276" y="296" fill="#a5a094" class="mono" font-size="10" letter-spacing="1.2">STEPS</text>
+  <text x="1276" y="296" fill="#8fa4bd" class="mono" font-size="10" letter-spacing="1.2">STEPS</text>
   <rect x="1276" y="308" width="216" height="30" rx="2" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
-  <circle cx="1292" cy="323" r="3.5" fill="#72d3d8"/>
-  <text x="1303" y="327" fill="#dcd7cd" class="body" font-size="12">lookup_release_status · done</text>
-  <rect x="1276" y="344" width="216" height="30" rx="2" fill="#f2b24b" fill-opacity="0.1" stroke="#f2b24b" stroke-opacity="0.45"/>
-  <rect x="1289" y="320" width="7" height="7" fill="#f2b24b" transform="translate(0 19)"/>
+  <circle cx="1292" cy="323" r="3.5" fill="#59d8f2"/>
+  <text x="1303" y="327" fill="#dbe3ee" class="body" font-size="12">lookup_release_status · done</text>
+  <rect x="1276" y="344" width="216" height="30" rx="2" fill="#ffd43b" fill-opacity="0.1" stroke="#ffd43b" stroke-opacity="0.45"/>
+  <rect x="1289" y="320" width="7" height="7" fill="#ffd43b" transform="translate(0 19)"/>
   <text x="1303" y="363" fill="#ffe1a8" class="body" font-size="12">publish_release_note · waiting</text>
 
   <!-- Speech strip -->
   <rect x="958" y="398" width="546" height="44" rx="3" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
-  <rect x="958" y="398" width="4" height="44" fill="#f2b24b"/>
-  <text x="978" y="425" fill="#f4efe4" class="body" font-size="16" font-weight="600">The note is ready for your decision.</text>
+  <rect x="958" y="398" width="4" height="44" fill="#ffd43b"/>
+  <text x="978" y="425" fill="#f2f6fb" class="body" font-size="16" font-weight="600">The note is ready for your decision.</text>
 
-  <text x="70" y="504" fill="#777268" class="mono" font-size="9.5" letter-spacing="1.4">SEE WHAT THE RUNTIME REPORTED · KNOW WHEN A PERSON IS NEEDED · REPLAY IT EXACTLY</text>
+  <text x="70" y="504" fill="#6f8198" class="mono" font-size="9.5" letter-spacing="1.4">SEE WHAT THE RUNTIME REPORTED · KNOW WHEN A PERSON IS NEEDED · REPLAY IT EXACTLY</text>
 </svg>

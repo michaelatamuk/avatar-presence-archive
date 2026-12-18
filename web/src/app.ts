@@ -75,7 +75,7 @@ const STATE_EXPLANATION: Record<PresenceState, string> = {
 };
 
 const LOGO_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="5" fill="#141414"/><path d="M8 24 H14 M34 24 H40 M24 8 V14 M24 34 V40" stroke="#e4522b" stroke-width="2.5" stroke-linecap="square"/><rect x="13" y="13" width="22" height="22" rx="2" fill="none" stroke="#f4efe4" stroke-width="2"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#e4522b" stroke-width="2.5"/><rect x="22" y="22" width="4" height="4" fill="#e4522b"/></svg>';
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="5" fill="#0a1b33"/><path d="M8 24 H14 M34 24 H40 M24 8 V14 M24 34 V40" stroke="#ffd43b" stroke-width="2.5" stroke-linecap="square"/><rect x="13" y="13" width="22" height="22" rx="2" fill="none" stroke="#f2f6fb" stroke-width="2"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#5b8cff" stroke-width="2.5"/><rect x="22" y="22" width="4" height="4" fill="#ffd43b"/></svg>';
 
 type ViewName = "stage" | "history" | "embed";
 
